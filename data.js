@@ -456,7 +456,7 @@ const stops = [
     text: L('וַיָּקֶם יְהוּדָה וְאֶחָיו וְכָל קְהַל יִשְׂרָאֵל לַעֲשׂוֹת אֶת יְמֵי חֲנֻכַּת הַמִּזְבֵּחַ בְּמוֹעֲדָם שָׁנָה בְשָׁנָה שְׁמוֹנַת יָמִים, מֵחֲמִשָּׁה וְעֶשְׂרִים לְחֹדֶשׁ כִּסְלֵו, בְּשִׂמְחָה וּבְגִיל.',
       'Moreover Judas and his brethren with the whole congregation of Israel ordained, that the days of the dedication of the altar should be kept in their season from year to year by the space of eight days, from the five and twentieth day of the month Casleu, with mirth and gladness.',
       'И постановил Иуда и братья его и всё собрание Израиля, чтобы дни обновления жертвенника праздновались в своё время каждый год восемь дней, с двадцать пятого дня месяца Хаслева, с веселием и радостью.'),
-    src: L('ספר מקבים א ד, 59 (תרגום חופשי) – שמונה ימים, בלי פך שמן', '1 Maccabees 4:59 (KJV Apocrypha) — eight days, no jar of oil', '1 Мак 4:59 (Синодальный перевод) — восемь дней, без кувшина масла')
+    src: L('ספר מקבים א ד, 59 (תרגום חופשי) – שמונה ימים, בלי פך שמן', '1 Maccabees 4:59 (KJV Apocrypha) — eight days, no jar of oil', '1 Мак 4:59 (перевод) — восемь дней, без кувшина масла')
   }, {
     text: L('...בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מֻנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים.',
       '…they searched and found only one jar of oil sealed with the seal of the High Priest, enough to light for only one day. A miracle happened, and they lit from it for eight days.',
