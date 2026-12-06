@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4596">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Old City Lights">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>אורות בעיר העתיקה · Lights of the Old City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a warm, story-telling field guide for a family walk — curious, a little playful, never preachy.
+   IDEA: a pilgrim's pocket guide printed on Jerusalem stone, with Armenian-ceramic blue ink and candle-gold accents.
+   PICTURE: an illustrated map of the walls with the route and a live "you are here" light.
+   COLOUR+TYPE: limestone ground, cobalt ink, candle gold; Frank Ruhl Libre titles, Rubik text (Hebrew, Latin, Cyrillic).
+   LAYOUT: phone-first app — header ribbon, one view at a time, bottom tab bar. */
+:root{--head:#1d4596;--bg:#f3ebdd;--card:#fffaf2;--ink:#2a2017;--mute:#6f6152;--line:#e2d5c0;--blue:#1d4596;--blueInk:#fff;--blueSoft:#e3eaf8;--gold:#b97a0c;--goldHi:#e9a524;--goldSoft:#fbeccd;--stone:#eadfcb;--ok:#2f6b3a;--bad:#a23b2a;--shadow:0 1px 2px rgba(60,40,20,.08),0 6px 20px rgba(60,40,20,.08)}
+@media (prefers-color-scheme:dark){:root{--head:#182a57;--bg:#15120e;--card:#211b15;--ink:#f0e7d7;--mute:#b6a893;--line:#3a3128;--blue:#93b3f0;--blueInk:#0f1a33;--blueSoft:#1b2642;--gold:#f0b94b;--goldHi:#ffcf6b;--goldSoft:#3a2c12;--stone:#2a231b;--ok:#86c695;--bad:#f08a75;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.serif{font-family:"Frank Ruhl Libre",Georgia,"Times New Roman",serif}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--head);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;display:flex;flex-direction:column;gap:6px;flex:none}
+.top .row{display:flex;align-items:center;gap:10px}
+.brand{flex:1;display:flex;flex-direction:column;line-height:1.1}
+.brand b{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:21px;font-weight:900;letter-spacing:.2px}
+.brand span{font-size:12px;opacity:.85}
+@media(max-width:380px){.brand span{display:none}}
+.langs{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+@media (prefers-color-scheme:dark){.langs{background:rgba(0,0,0,.18)}}
+.langs button{border:0;background:none;color:inherit;font-size:13px;font-weight:500;padding:6px 10px;border-radius:999px;min-height:32px}
+.langs button[aria-pressed=true]{background:#fff;color:var(--head)}
+.ribbon{display:flex;align-items:center;gap:10px;font-size:12.5px;line-height:1.3}
+.ribbon .rt{flex:1}
+.ribbon svg{flex:none}
+.ribbon .sep{opacity:.5}
+</style>
+<header class="top">
+  <div class="row">
+    <div class="brand"><b id="tTitle">אורות בעיר העתיקה</b><span id="tSub"></span></div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="he" aria-pressed="true">עב</button><button data-lang="en">EN</button><button data-lang="ru">RU</button>
+    </div>
+  </div>
+  <div class="ribbon" id="ribbon"></div>
+</header>
+
+<style>
+main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;position:relative}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:500;padding:2px 9px;border-radius:999px;background:var(--stone);color:var(--mute);white-space:nowrap}
+.pill.bonus{background:var(--blueSoft);color:var(--blue)}
+.pill.food{background:var(--goldSoft);color:var(--gold)}
+.pill.ticket{background:transparent;border:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.btn.primary{background:var(--blue);color:var(--blueInk);border-color:transparent}
+.btn.gold{background:var(--gold);color:#fff;border-color:transparent}
+.btn:focus-visible,.langs button:focus-visible,.tabs button:focus-visible{outline:3px solid var(--goldHi);outline-offset:2px}
+.muted{color:var(--mute)}
+h2.sec{font-size:22px;margin:22px 0 10px;line-height:1.15}
+</style>
+<main id="app" aria-live="polite"></main>
+
+<style>
+.tabs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(env(safe-area-inset-bottom) + 4px)}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px 0;min-height:50px;color:var(--mute);border-radius:10px}
+.tabs button svg{width:24px;height:24px}
+.tabs button[aria-current=page]{color:var(--blue);font-weight:700}
+.tabs button[aria-current=page] svg{stroke-width:2.4}
+</style>
+<nav class="tabs" id="tabs">
+  <button data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span></span></button>
+  <button data-tab="route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="6" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/><path d="M10 6h10M10 12h10M10 18h10"/></svg><span></span></button>
+  <button data-tab="case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg><span></span></button>
+  <button data-tab="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span></span></button>
+</nav>
+
+<style>
+/* map */
+.mapview{position:absolute;inset:0;display:flex;flex-direction:column}
+.mapbox{position:relative;flex:1;background:var(--stone);overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.mapctl{position:absolute;inset-inline-end:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.mapctl button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);font-size:22px;line-height:1;display:grid;place-items:center}
+.mapctl button svg{width:22px;height:22px}
+.gpsbar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border-top:1px solid var(--line)}
+.gpsbar .txt{flex:1;font-size:14px;line-height:1.35}
+.gpsbar .txt b{display:block;font-size:15px}
+.peek{position:absolute;inset-inline:10px;bottom:10px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.peek .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:var(--blueInk);display:grid;place-items:center;font-weight:700}
+.peek .t{flex:1;line-height:1.3}
+.peek .t b{display:block;font-family:"Frank Ruhl Libre",Georgia,serif;font-size:17px}
+.peek .t span{font-size:13px;color:var(--mute)}
+.testflag{position:absolute;top:10px;inset-inline-start:10px;background:var(--gold);color:#fff;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;max-width:70%}
+</style>
+
+<style>
+/* route list */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--stone);padding:4px;border-radius:14px}
+.seg button{border:0;background:none;border-radius:11px;padding:9px 8px;text-align:center;min-height:44px;line-height:1.25}
+.seg button b{display:block;font-size:15px}
+.seg button span{font-size:12px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:var(--shadow)}
+.sum{margin:12px 2px 6px;font-size:14px;color:var(--mute)}
+.stoplist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.stoplist li button{width:100%;text-align:start;display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.stoplist .num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--blue);color:var(--blueInk);margin-top:2px}
+.stoplist .num.bonus{background:var(--card);color:var(--blue);border:2px solid var(--blue)}
+.stoplist .num.food{background:var(--gold);color:#fff}
+.stoplist .num.done{opacity:.55}
+.stoplist .body{flex:1}
+.stoplist .body b{display:block;font-family:"Frank Ruhl Libre",Georgia,serif;font-size:18px;line-height:1.2}
+.stoplist .body .pl{font-size:13.5px;color:var(--mute)}
+.stoplist .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tips{padding:14px 16px;margin-top:14px}
+.tips ul{margin:6px 0 0;padding-inline-start:18px}
+.tips li{margin:6px 0;font-size:14.5px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.credits{font-size:12.5px;color:var(--mute);margin-top:18px}
+</style>
+
+<style>
+/* stop page */
+.stopbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:8px 12px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.stopbar .ch{flex:1;font-size:13px;color:var(--mute);text-align:center}
+.stopbar .btn{min-height:38px;padding:6px 12px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;margin:14px -16px 6px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 88%;max-width:560px;margin:0;scroll-snap-align:center}
+.gal figure:only-child{flex-basis:100%}
+.gal img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;background:var(--stone)}
+.gal figcaption{font-size:13px;line-height:1.35;color:var(--mute);margin-top:5px}
+.gal figcaption a{color:inherit;font-size:11.5px;opacity:.85}
+.kicker{font-size:13px;color:var(--gold);font-weight:700;margin-top:8px}
+.stop h1{font-size:clamp(28px,7vw,40px);line-height:1.08;margin:4px 0 6px;text-wrap:balance}
+.stop .where{color:var(--mute);font-size:15px}
+.stop .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.story p{margin:12px 0;font-size:17px;line-height:1.7}
+.look{padding:6px 14px 10px;margin-top:18px}
+.look h3,.quotes h3,.game h3,.pano h3{font-size:19px;margin:10px 0 4px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.check:first-of-type{border-top:0}
+.check input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--blue)}
+.check.on span{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--gold)}
+blockquote{margin:12px 0;padding:14px 16px;border-inline-start:4px solid var(--gold);background:var(--goldSoft);border-radius:0 12px 12px 0}
+[dir=rtl] blockquote{border-radius:12px 0 0 12px}
+blockquote p{margin:0;font-family:"Frank Ruhl Libre",Georgia,serif;font-size:19px;line-height:1.55;white-space:pre-line}
+blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--mute);line-height:1.4}
+.spark{display:flex;gap:12px;align-items:flex-start;padding:14px;margin-top:18px;border-radius:14px}
+.spark.hanukkah{background:var(--blueSoft)}
+.spark.xmas{background:var(--goldSoft)}
+.spark svg{flex:none;width:34px;height:34px}
+.spark b{display:block;font-size:13px;letter-spacing:.2px;color:var(--blue)}
+.spark.xmas b{color:var(--gold)}
+.spark p{margin:2px 0 0;font-size:15.5px}
+.clue{margin-top:18px;padding:14px;border:2px dashed var(--blue);border-radius:14px}
+.clue b{color:var(--blue)}
+.clue p{margin:6px 0 10px}
+.game .q{padding:12px 14px;margin:8px 0}
+.game .q p{margin:0 0 8px;font-weight:500}
+.game .opts{display:flex;gap:8px}
+.game .opts .btn{flex:1}
+.game .ans{margin-top:8px;font-size:15px}
+.ans .ok{color:var(--ok);font-weight:700}.ans .bad{color:var(--bad);font-weight:700}
+.pano{padding:6px 14px 10px;margin-top:18px}
+.nav2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.nav2 .btn{flex-direction:column;align-items:stretch;text-align:start;min-height:64px}
+.nav2 .btn small{color:var(--mute);font-size:12px;font-weight:400}
+.nav2 .btn span{font-size:14.5px;line-height:1.25}
+.nav2 .next{text-align:end}
+.hours{font-size:14px;margin-top:6px;color:var(--ink)}
+.hours b{color:var(--gold)}
+</style>
+
+<style>
+/* case + quiz */
+.case h1,.quiz h1{font-size:clamp(26px,6.5vw,36px);line-height:1.1;margin:6px 0 8px;text-wrap:balance}
+.clues{list-style:none;padding:0;margin:14px 0;display:flex;flex-direction:column;gap:10px}
+.clues li{padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.clues .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:var(--blueInk);font-weight:700;font-size:14px}
+.clues li.locked{opacity:.6}
+.clues li.locked .ic{background:var(--stone);color:var(--mute)}
+.vote{display:grid;gap:8px;margin:10px 0}
+.vote .btn{justify-content:flex-start;text-align:start}
+.vote .btn[aria-pressed=true]{border:2px solid var(--blue);background:var(--blueSoft)}
+.verdict{padding:16px;margin-top:12px;background:var(--goldSoft);border:0}
+.bar{height:8px;border-radius:99px;background:var(--stone);overflow:hidden;margin:10px 0 16px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.qq{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:23px;line-height:1.3;margin:6px 0 14px}
+.qopts{display:grid;gap:8px}
+.qopts .btn{justify-content:flex-start;text-align:start;min-height:52px}
+.qopts .btn.right{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.qopts .btn.wrong{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.qex{margin-top:12px;padding:12px 14px}
+.score{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:64px;font-weight:900;color:var(--gold);line-height:1;margin:10px 0}
+</style>
+
+<style>
+.arrive{position:fixed;inset-inline:10px;bottom:calc(env(safe-area-inset-bottom) + 72px);z-index:20;display:flex;gap:10px;align-items:center;padding:12px 14px;background:#a86d08;color:#fff;border-radius:14px;box-shadow:var(--shadow)}
+.arrive .t{flex:1;line-height:1.3}
+.arrive .t b{display:block;font-family:"Frank Ruhl Libre",Georgia,serif;font-size:17px}
+.arrive .btn{background:#fff;color:#8a5806;border:0;min-height:40px}
+.arrive .x{background:none;border:0;color:#fff;font-size:22px;width:36px;height:40px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 78px);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw}
+</style>
+<div id="arrive" class="arrive" hidden></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="data.js"></script>
+<script>
+{
+const D = window.TOUR;
+const UI = {
+  title: {he:'אורות בעיר העתיקה',en:'Lights of the Old City',ru:'Огни Старого города'},
+  sub: {he:'חנוכה וחג המולד בירושלים',en:'Hanukkah & Christmas in Jerusalem',ru:'Ханука и Рождество в Иерусалиме'},
+  tabs: {map:{he:'מפה',en:'Map',ru:'Карта'},route:{he:'מסלול',en:'Route',ru:'Маршрут'},case:{he:'תיק חקירה',en:'Case file',ru:'Расследование'},quiz:{he:'חידון',en:'Quiz',ru:'Викторина'}},
+  rain:{he:'מסלול גשם',en:'Rain route',ru:'Маршрут в дождь'}, rainD:{he:'קודם בפנים · מסיימים בשער יפו',en:'Indoors first · ends at Jaffa Gate',ru:'Сначала крытое · финиш у Яффских ворот'},
+  dry:{he:'מסלול יבש',en:'Dry route',ru:'Сухой маршрут'}, dryD:{he:'הר ציון והחומות קודם',en:'Mount Zion & the walls first',ru:'Сначала Сион и стены'},
+  stops:{he:'תחנות',en:'stops',ru:'остановок'}, atStops:{he:'בתחנות',en:'at the stops',ru:'на остановках'}, withBonus:{he:'עם הבונוסים',en:'with bonuses',ru:'с бонусами'}, walking:{he:'לא כולל הליכה',en:'walking not included',ru:'без учёта ходьбы'},
+  bonus:{he:'בונוס',en:'Bonus',ru:'Бонус'}, food:{he:'אוכל',en:'Food',ru:'Еда'}, ticket:{he:'בתשלום',en:'Paid entry',ru:'Платно'}, min:{he:'דק׳',en:'min',ru:'мин'},
+  m:{he:'מ׳',en:'m',ru:'м'}, km:{he:'ק״מ',en:'km',ru:'км'},
+  look:{he:'מה לחפש',en:'Look for',ru:'Что искать'}, quotes:{he:'מהמקורות',en:'From the sources',ru:'Из источников'},
+  hanukkah:{he:'ניצוץ חנוכה',en:'Hanukkah spark',ru:'Искра Хануки'}, xmas:{he:'ניצוץ חג המולד',en:'Christmas spark',ru:'Искра Рождества'},
+  clue:{he:'רמז חדש בתיק החקירה',en:'New clue in the case file',ru:'Новая улика в деле'}, openCase:{he:'לתיק החקירה',en:'Open the case file',ru:'Открыть дело'},
+  chapter:{he:'פרק {n} מתוך {N}',en:'Chapter {n} of {N}',ru:'Глава {n} из {N}'}, back:{he:'מסלול',en:'Route',ru:'Маршрут'}, onMap:{he:'במפה',en:'Map',ru:'Карта'},
+  prev:{he:'הקודם',en:'Previous',ru:'Назад'}, next:{he:'הבא',en:'Next',ru:'Дальше'}, end:{he:'סוף המסלול – לחידון!',en:'End of the route — to the quiz!',ru:'Конец маршрута — к викторине!'},
+  gameT:{he:'בבשורות או אגדה?',en:'Gospel or legend?',ru:'Евангелие или легенда?'}, gospel:{he:'בבשורות',en:'Gospel',ru:'Евангелие'}, legend:{he:'אגדה',en:'Legend',ru:'Легенда'}, right:{he:'נכון!',en:'Right!',ru:'Верно!'}, wrong:{he:'לא הפעם.',en:'Not this time.',ru:'Не в этот раз.'},
+  panoT:{he:'משחק הגג: מה רואים?',en:'Rooftop game: what can you spot?',ru:'Игра на крыше: что видно?'},
+  gpsOn:{he:'הפעלת מיקום',en:'Turn on location',ru:'Включить геолокацию'}, gpsOff:{he:'כיבוי',en:'Stop',ru:'Выкл.'}, gpsWait:{he:'מחפשים אתכם…',en:'Finding you…',ru:'Ищем вас…'},
+  gpsErr:{he:'אין גישה למיקום. אפשר לנווט ידנית.',en:'No location access. You can navigate by hand.',ru:'Нет доступа к геолокации. Можно идти вручную.'},
+  gpsIdle:{he:'הקישו על נקודה כדי לפתוח תחנה',en:'Tap a dot to open a stop',ru:'Нажмите на точку, чтобы открыть остановку'},
+  nearest:{he:'הכי קרוב',en:'Nearest',ru:'Ближе всего'}, acc:{he:'דיוק',en:'accuracy',ru:'точность'},
+  arrived:{he:'הגעתם:',en:'You’ve arrived:',ru:'Вы на месте:'}, open:{he:'פתיחה',en:'Open',ru:'Открыть'},
+  test:{he:'מצב ניסוי',en:'Test mode',ru:'Тестовый режим'}, testOn:{he:'מצב ניסוי: הקישו על המפה כדי "לעמוד" שם',en:'Test mode: tap the map to "stand" there',ru:'Тест: нажмите на карту, чтобы «встать» там'},
+  testOff:{he:'יציאה ממצב ניסוי',en:'Exit test mode',ru:'Выйти из теста'},
+  offline:{he:'הורדה לשימוש בלי קליטה',en:'Download for offline use',ru:'Скачать для работы без сети'}, offlineBusy:{he:'מוריד… {n}/{N}',en:'Downloading… {n}/{N}',ru:'Скачиваю… {n}/{N}'}, offlineDone:{he:'מוכן! התמונות נשמרו בטלפון',en:'Done! Photos saved on this phone',ru:'Готово! Фото сохранены на телефоне'},
+  reset:{he:'איפוס התקדמות',en:'Reset progress',ru:'Сбросить прогресс'}, tipsT:{he:'לפני שיוצאים',en:'Before you go',ru:'Перед выходом'},
+  credits:{he:'כל התמונות מוויקישיתוף (Wikimedia Commons), עם קרדיט ורישיון מתחת לכל תמונה.',en:'All photos from Wikimedia Commons, with credit and licence under each photo.',ru:'Все фото — из Викисклада (Wikimedia Commons), автор и лицензия указаны под каждым.'},
+  photo:{he:'צילום',en:'Photo',ru:'Фото'},
+  locked:{he:'ייפתח בתחנה:',en:'Opens at:',ru:'Откроется на остановке:'}, yourVote:{he:'מה דעתכם? הצביעו',en:'What do you think? Vote',ru:'А как думаете вы? Голосуйте'},
+  reveal:{he:'מה אומרים ההיסטוריונים?',en:'What do historians say?',ru:'Что говорят историки?'}, voteFirst:{he:'קודם מצביעים…',en:'Vote first…',ru:'Сначала голосуйте…'},
+  qOf:{he:'שאלה {n} מתוך {N}',en:'Question {n} of {N}',ru:'Вопрос {n} из {N}'}, qNext:{he:'לשאלה הבאה',en:'Next question',ru:'Следующий вопрос'}, qDone:{he:'לתוצאה',en:'See your score',ru:'К результату'},
+  qScore:{he:'תשובות נכונות מתוך {N}',en:'correct out of {N}',ru:'верных из {N}'}, qAgain:{he:'עוד פעם',en:'Play again',ru:'Ещё раз'}, quizT:{he:'החידון הגדול',en:'The Big Quiz',ru:'Большая викторина'},
+  quizIntro:{he:'12 שאלות על כל מה שראינו היום. מי יודע הכי הרבה?',en:'12 questions about everything we saw today. Who knows the most?',ru:'12 вопросов обо всём, что мы видели сегодня. Кто знает больше всех?'},
+  hanDay:{he:'חנוכה, יום {n}',en:'Hanukkah, day {n}',ru:'Ханука, день {n}'}, hanEve:{he:'הערב נר ראשון של חנוכה',en:'Tonight: the first Hanukkah candle',ru:'Сегодня вечером — первая свеча Хануки'},
+  candles:{he:'הערב: {c} נרות',en:'tonight {c} candles',ru:'вечером {c}'}, lastDay:{he:'יום אחרון – זאת חנוכה',en:'last day — Zot Hanukkah',ru:'последний день'},
+  toXmas:{he:'עוד {d} ימים לחג המולד',en:'{d} days to Christmas',ru:'до Рождества {d}'}, xmasDay:{he:'חג מולד שמח!',en:'Merry Christmas!',ru:'С Рождеством!'}
+};
+const NUM_PLURAL_RU = (n, one, few, many) => { const a = n % 10, b = n % 100; if (a === 1 && b !== 11) return one; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few; return many; };
+
+// ---------- state ----------
+const KEY = 'oldcitylights.v1';
+let S = { lang: 'he', route: 'rain', tab: 'map', stop: null, visited: [], checks: {}, game: {}, vote: null, verdict: false, quiz: { i: 0, picks: [] }, test: false };
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(S, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const L = o => (o && (o[S.lang] ?? o.en)) || '';
+const u = (k, vars) => { let s = L(UI[k]); if (vars) for (const v in vars) s = s.replace('{' + v + '}', vars[v]); return s; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const byId = Object.fromEntries(D.stops.map(s => [s.id, s]));
+const route = () => D.routes[S.route].map(id => byId[id]);
+const app = document.getElementById('app');
+
+// ---------- geo ----------
+const LAT0 = 31.7768, LON0 = 35.2310, KX = 111320 * Math.cos(LAT0 * Math.PI / 180), KY = 110574;
+const P = ([la, lo]) => [(lo - LON0) * KX, -(la - LAT0) * KY];
+const unP = (x, y) => [-y / KY + LAT0, x / KX + LON0];
+const dist = (a, b) => { const p = P(a), q = P(b); return Math.hypot(p[0] - q[0], p[1] - q[1]); };
+const fmtD = d => d < 1000 ? Math.round(d / 5) * 5 + ' ' + u('m') : (d / 1000).toFixed(1) + ' ' + u('km');
+let pos = null, watchId = null, gpsState = 'off', lastArrived = null;
+
+// ---------- header ----------
+function hanukkiah(lit, shamash) {
+  let g = '';
+  const xs = [4, 11, 18, 25, 39, 46, 53, 60];
+  xs.forEach((x, i) => { const on = (7 - i) < lit; g += `<rect x="${x - 1.6}" y="14" width="3.2" height="9" rx="1" fill="${on ? '#fff' : 'rgba(255,255,255,.35)'}"/>` + (on ? `<path d="M${x} 6.5c2 2.6 2.2 4.6 0 6.3c-2.2-1.7-2-3.7 0-6.3z" fill="#f6c14a"/>` : ''); });
+  g += `<rect x="30.4" y="9" width="3.2" height="14" rx="1" fill="${shamash ? '#fff' : 'rgba(255,255,255,.35)'}"/>` + (shamash ? `<path d="M32 1.5c2 2.6 2.2 4.6 0 6.3c-2.2-1.7-2-3.7 0-6.3z" fill="#f6c14a"/>` : '');
+  return `<svg width="64" height="28" viewBox="0 0 64 28" aria-hidden="true"><path d="M2 24h60" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>${g}</svg>`;
+}
+function ribbon() {
+  const now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const day = Math.round((d0 - new Date(2026, 11, 5)) / 864e5) + 1;
+  const parts = [];
+  let svg = '';
+  if (day === 0) { parts.push(u('hanEve')); svg = hanukkiah(1, true); }
+  else if (day >= 1 && day <= 8) {
+    parts.push(u('hanDay', { n: day }));
+    if (day < 8) { const c = day + 1; parts.push(S.lang === 'ru' ? 'вечером ' + c + ' ' + NUM_PLURAL_RU(c, 'свеча', 'свечи', 'свечей') : u('candles', { c })); svg = hanukkiah(c, true); }
+    else { parts.push(u('lastDay')); svg = hanukkiah(8, true); }
+  }
+  let x = new Date(now.getFullYear(), 11, 25); if (d0 > x) x = new Date(now.getFullYear() + 1, 11, 25);
+  const dd = Math.round((x - d0) / 864e5);
+  if (dd === 0) parts.push(u('xmasDay'));
+  else parts.push(S.lang === 'ru' ? 'до Рождества ' + dd + ' ' + NUM_PLURAL_RU(dd, 'день', 'дня', 'дней') : u('toXmas', { d: dd }));
+  document.getElementById('ribbon').innerHTML = svg + '<span class="rt">' + parts.map(esc).join(' <span class="sep">·</span> ') + '</span>';
+}
+function header() {
+  document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'he' ? 'rtl' : 'ltr';
+  document.getElementById('tTitle').textContent = u('title');
+  document.getElementById('tSub').textContent = u('sub');
+  document.title = u('title');
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
+  document.querySelectorAll('#tabs button').forEach(b => { b.querySelector('span').textContent = L(UI.tabs[b.dataset.tab]); b.toggleAttribute('aria-current', false); if (b.dataset.tab === S.tab && !S.stop) b.setAttribute('aria-current', 'page'); });
+  ribbon();
+}
+
+// ---------- views ----------
+function render() {
+  header();
+  if (S.stop) return renderStop(byId[S.stop]);
+  if (S.tab === 'route') return renderRoute();
+  if (S.tab === 'case') return renderCase();
+  if (S.tab === 'quiz') return renderQuiz();
+  return renderMap();
+}
+function go(patch) { Object.assign(S, patch); save(); render(); app.scrollTop = 0; }
+
+// ---- route list
+function badges(s) {
+  let h = `<span class="pill">${s.min} ${u('min')}</span>`;
+  if (s.kind === 'bonus') h += `<span class="pill bonus">${u('bonus')}</span>`;
+  if (s.kind === 'food') h += `<span class="pill food">${u('food')}</span>`;
+  if (s.ticket) h += `<span class="pill ticket">${u('ticket')}</span>`;
+  return h;
+}
+function renderRoute() {
+  const r = route();
+  const core = r.filter(s => s.kind !== 'bonus').reduce((a, s) => a + s.min, 0), all = r.reduce((a, s) => a + s.min, 0);
+  const hrs = m => (m / 60).toFixed(1).replace('.0', '') + (S.lang === 'he' ? ' שעות' : S.lang === 'ru' ? ' ч' : ' h');
+  app.innerHTML = `<div class="wrap">
+    <div class="seg" role="group">
+      <button data-route="rain" aria-pressed="${S.route === 'rain'}"><b>${u('rain')}</b><span>${u('rainD')}</span></button>
+      <button data-route="dry" aria-pressed="${S.route === 'dry'}"><b>${u('dry')}</b><span>${u('dryD')}</span></button>
+    </div>
+    <p class="sum">${r.length} ${u('stops')} · ~${hrs(core)} ${u('atStops')} · ~${hrs(all)} ${u('withBonus')} (${u('walking')})</p>
+    <ol class="stoplist">${r.map((s, i) => {
+      const d = pos ? ' · ' + fmtD(dist([pos.lat, pos.lon], s.ll)) : '';
+      return `<li><button data-open="${s.id}"><span class="num ${s.kind === 'bonus' ? 'bonus' : s.kind === 'food' ? 'food' : ''} ${S.visited.includes(s.id) ? 'done' : ''}">${i + 1}</span>
+      <span class="body"><b>${esc(L(s.title))}</b><span class="pl">${esc(L(s.place))}${d}</span><span class="meta">${badges(s)}</span></span></button></li>`; }).join('')}</ol>
+    <div class="card tips"><h2 class="sec" style="margin-top:6px">${u('tipsT')}</h2><ul>${D.tips.map(t => `<li>${esc(L(t))}</li>`).join('')}</ul></div>
+    <div class="tools">
+      <button class="btn primary" id="offBtn">${u('offline')}</button>
+      <button class="btn" id="testBtn">${S.test ? u('testOff') : u('test')}</button>
+      <button class="btn" id="resetBtn">${u('reset')}</button>
+    </div>
+    <p class="credits">${u('credits')}</p></div>`;
+  app.querySelectorAll('[data-route]').forEach(b => b.onclick = () => go({ route: b.dataset.route }));
+  app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openStop(b.dataset.open));
+  document.getElementById('offBtn').onclick = prepOffline;
+  document.getElementById('testBtn').onclick = () => { S.test = !S.test; save(); if (S.test) go({ tab: 'map' }); else render(); };
+  document.getElementById('resetBtn').onclick = () => { S.visited = []; S.checks = {}; S.game = {}; S.vote = null; S.verdict = false; S.quiz = { i: 0, picks: [] }; save(); toast('✓'); };
+}
+function openStop(id) {
+  if (!S.visited.includes(id)) S.visited.push(id);
+  go({ stop: id });
+}
+
+// ---- stop page
+const sparkIcon = t => t === 'hanukkah'
+  ? `<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 26h24M17 26V12M9 26v-8M25 26v-8M6 18c0 4 22 4 22 0" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M17 4c2.4 3 2.6 5.3 0 7.3c-2.6-2-2.4-4.3 0-7.3zM9 11c1.6 2 1.7 3.5 0 4.8c-1.7-1.3-1.6-2.8 0-4.8zM25 11c1.6 2 1.7 3.5 0 4.8c-1.7-1.3-1.6-2.8 0-4.8z" fill="var(--goldHi)"/></svg>`
+  : `<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3l3.3 9.2 9.7.3-7.7 6 2.8 9.4L17 22.4 8.9 27.9l2.8-9.4-7.7-6 9.7-.3z" fill="var(--goldHi)" stroke="var(--gold)" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+function fig(k) {
+  const im = D.IMG[k]; if (!im) return '';
+  return `<figure><img src="${im.u}" alt="${esc(L(im.cap))}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"><figcaption>${esc(L(im.cap))}<br><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(im.f)}" target="_blank" rel="noopener">${u('photo')}: ${esc(im.by)} · ${esc(im.lic)}</a></figcaption></figure>`;
+}
+function renderStop(s) {
+  const r = route(); let i = r.findIndex(x => x.id === s.id);
+  const N = r.length; const prev = i > 0 ? r[i - 1] : null, next = i >= 0 && i < N - 1 ? r[i + 1] : null;
+  const ck = (key, label) => { const on = !!S.checks[key]; return `<label class="check ${on ? 'on' : ''}"><input type="checkbox" data-ck="${key}" ${on ? 'checked' : ''}><span>${esc(label)}</span></label>`; };
+  let h = `<div class="stopbar"><button class="btn" id="bk">${S.lang === 'he' ? '→' : '←'} ${u('back')}</button><span class="ch">${i >= 0 ? u('chapter', { n: i + 1, N }) : ''}</span><button class="btn" id="mp">${u('onMap')}</button></div>
+  <article class="wrap stop">`;
+  if (s.img && s.img.length) h += `<div class="gal">${s.img.map(fig).join('')}</div>`;
+  h += `<h1>${esc(L(s.title))}</h1><div class="where">${esc(L(s.place))}${pos ? ' · ' + fmtD(dist([pos.lat, pos.lon], s.ll)) : ''}</div>
+  <div class="meta">${badges(s)}</div>`;
+  if (s.hours) h += `<div class="hours"><b>●</b> ${esc(L(s.hours))}</div>`;
+  h += `<div class="story">${L(s.story).map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+  if (s.game) {
+    h += `<section class="game"><h3>${u('gameT')}</h3>${s.game.map((g, gi) => {
+      const key = s.id + ':' + gi, pick = S.game[key];
+      let a = '';
+      if (pick) a = `<div class="ans"><span class="${pick === g.a ? 'ok' : 'bad'}">${pick === g.a ? u('right') : u('wrong')}</span> ${esc(L(g.ex))}</div>`;
+      return `<div class="card q"><p>${esc(L(g.q))}</p><div class="opts"><button class="btn" data-g="${key}" data-v="gospel" ${pick ? 'disabled' : ''}>${u('gospel')}</button><button class="btn" data-g="${key}" data-v="legend" ${pick ? 'disabled' : ''}>${u('legend')}</button></div>${a}</div>`; }).join('')}</section>`;
+  }
+  if (s.panorama) h += `<section class="card pano"><h3>${u('panoT')}</h3>${D.panorama.map((p, pi) => ck('pano:' + pi, L(p))).join('')}</section>`;
+  if (s.look && s.look.length) h += `<section class="card look"><h3>${u('look')}</h3>${s.look.map((l, li) => ck(s.id + ':' + li, L(l))).join('')}</section>`;
+  if (s.quotes && s.quotes.length) h += `<section class="quotes"><h3>${u('quotes')}</h3>${s.quotes.map(q => `<blockquote lang="${/[֐-׿]/.test(L(q.text)) ? 'he' : /Stille/.test(L(q.text)) ? 'de' : S.lang}" dir="${/[֐-׿]/.test(L(q.text)) ? 'rtl' : 'ltr'}"><p>${esc(L(q.text))}</p><cite dir="${S.lang === 'he' ? 'rtl' : 'ltr'}">${esc(L(q.src))}</cite></blockquote>`).join('')}</section>`;
+  if (s.spark) h += `<aside class="spark ${s.spark.t}">${sparkIcon(s.spark.t)}<div><b>${u(s.spark.t)}</b><p>${esc(L(s.spark.text))}</p></div></aside>`;
+  if (s.clues) h += s.clues.map(cid => { const c = D.kase.clues.find(x => x.id === cid); return `<aside class="clue"><b>${u('clue')}</b><p>${esc(L(c.text))}</p><button class="btn" data-case>${u('openCase')}</button></aside>`; }).join('');
+  h += `<div class="nav2">${prev ? `<button class="btn" data-open="${prev.id}"><small>${u('prev')}</small><span>${esc(L(prev.title))}</span></button>` : '<span></span>'}
+    ${next ? `<button class="btn primary next" data-open="${next.id}"><small style="color:inherit;opacity:.8">${u('next')}</small><span>${esc(L(next.title))}</span></button>` : `<button class="btn gold next" data-tabgo="quiz"><span>${u('end')}</span></button>`}</div></article>`;
+  app.innerHTML = h;
+  document.getElementById('bk').onclick = () => go({ stop: null, tab: 'route' });
+  document.getElementById('mp').onclick = () => { sel = s.id; focusOn = s.ll; go({ stop: null, tab: 'map' }); };
+  app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openStop(b.dataset.open));
+  app.querySelectorAll('[data-tabgo]').forEach(b => b.onclick = () => go({ stop: null, tab: b.dataset.tabgo }));
+  app.querySelectorAll('[data-case]').forEach(b => b.onclick = () => go({ stop: null, tab: 'case' }));
+  app.querySelectorAll('[data-ck]').forEach(c => c.onchange = () => { S.checks[c.dataset.ck] = c.checked; save(); c.closest('.check').classList.toggle('on', c.checked); });
+  app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.game[b.dataset.g] = b.dataset.v; save(); const y = app.scrollTop; renderStop(s); app.scrollTop = y; });
+}
+
+// ---- case file
+function renderCase() {
+  const K = D.kase; const vis = id => S.visited.includes(id);
+  let h = `<div class="wrap case"><h1>${esc(L(K.title))}</h1><p>${esc(L(K.intro))}</p><ol class="clues">${K.clues.map((c, i) => {
+    const open = vis(c.stop);
+    return `<li class="card ${open ? '' : 'locked'}"><span class="ic">${i + 1}</span><span>${open ? esc(L(c.text)) : `${u('locked')} <b>${esc(L(byId[c.stop].title))}</b>`}</span></li>`; }).join('')}</ol>
+    <h2 class="sec">${u('yourVote')}</h2><div class="vote">
+      <button class="btn" data-vote="A" aria-pressed="${S.vote === 'A'}">A · ${esc(L(K.optA))}</button>
+      <button class="btn" data-vote="B" aria-pressed="${S.vote === 'B'}">B · ${esc(L(K.optB))}</button></div>
+    <button class="btn gold" id="rv" ${S.vote ? '' : 'disabled'}>${S.vote ? u('reveal') : u('voteFirst')}</button>
+    ${S.verdict ? `<div class="card verdict"><p style="margin:0">${esc(L(K.verdict))}</p></div>` : ''}</div>`;
+  app.innerHTML = h;
+  app.querySelectorAll('[data-vote]').forEach(b => b.onclick = () => go({ vote: b.dataset.vote }));
+  document.getElementById('rv').onclick = () => { if (S.vote) go({ verdict: true }); };
+}
+
+// ---- quiz
+function renderQuiz() {
+  const Qs = D.quiz, q = S.quiz, N = Qs.length;
+  if (q.i >= N) {
+    const sc = q.picks.filter((p, i) => p === Qs[i].a).length;
+    app.innerHTML = `<div class="wrap quiz"><h1>${u('quizT')}</h1><div class="score">${sc}/${N}</div><p>${u('qScore', { N })}</p><button class="btn primary" id="again">${u('qAgain')}</button></div>`;
+    document.getElementById('again').onclick = () => go({ quiz: { i: 0, picks: [] } });
+    return;
+  }
+  const Q = Qs[q.i], pick = q.picks[q.i];
+  let h = `<div class="wrap quiz"><h1>${u('quizT')}</h1>${q.i === 0 && pick == null ? `<p class="muted">${u('quizIntro')}</p>` : ''}
+    <div class="muted" style="font-size:13px">${u('qOf', { n: q.i + 1, N })}</div><div class="bar"><i style="width:${(q.i / N) * 100}%"></i></div>
+    <div class="qq">${esc(L(Q.q))}</div><div class="qopts">${Q.opts.map((o, oi) => {
+      let c = ''; if (pick != null) { if (oi === Q.a) c = 'right'; else if (oi === pick) c = 'wrong'; }
+      return `<button class="btn ${c}" data-q="${oi}" ${pick != null ? 'disabled' : ''}>${esc(L(o))}</button>`; }).join('')}</div>`;
+  if (pick != null) h += `<div class="card qex"><b class="${pick === Q.a ? '' : ''}" style="color:var(--${pick === Q.a ? 'ok' : 'bad'})">${pick === Q.a ? u('right') : u('wrong')}</b> ${esc(L(Q.ex))}</div>
+    <div style="margin-top:14px"><button class="btn primary" id="qn">${q.i < N - 1 ? u('qNext') : u('qDone')}</button></div>`;
+  app.innerHTML = h + '</div>';
+  app.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { S.quiz.picks[S.quiz.i] = +b.dataset.q; save(); renderQuiz(); });
+  const qn = document.getElementById('qn'); if (qn) qn.onclick = () => { S.quiz.i++; save(); renderQuiz(); app.scrollTop = 0; };
+}
+
+// ---------- map ----------
+const WALL = [[31.77885,35.22555],[31.77935,35.22625],[31.78150,35.23045],[31.78245,35.23360],[31.78215,35.23690],[31.78083,35.23700],[31.77520,35.23660],[31.77560,35.23500],[31.77420,35.23370],[31.77286,35.22936],[31.77280,35.22690],[31.77600,35.22720],[31.77663,35.22754]];
+const MOUNT = [[31.78010,35.23430],[31.77980,35.23680],[31.77525,35.23650],[31.77570,35.23500]];
+const VIA = [[31.780321,35.233931],[31.780412,35.233764],[31.780303,35.233239],[31.780050,35.232300],[31.779914,35.232163],[31.779516,35.232428],[31.779355,35.231554],[31.779300,35.230849],[31.779218,35.230700],[31.779300,35.230849],[31.778900,35.230500],[31.778611,35.230372],[31.778300,35.229950]];
+const GATES = [['New',[31.77935,35.22625]],['Damascus',[31.78150,35.23045]],['Herod',[31.78245,35.23360]],['Lions',[31.78083,35.23700]],['Dung',[31.77420,35.23370]],['Zion',[31.77286,35.22936]],['Jaffa',[31.77663,35.22754]]];
+const QUART = [[{he:'הרובע הנוצרי',en:'Christian Quarter',ru:'Христианский кв.'},[31.7786,35.2283]],[{he:'הרובע המוסלמי',en:'Muslim Quarter',ru:'Мусульманский кв.'},[31.7807,35.2318]],[{he:'הרובע היהודי',en:'Jewish Quarter',ru:'Еврейский кв.'},[31.7752,35.2322]],[{he:'הרובע הארמני',en:'Armenian Quarter',ru:'Армянский кв.'},[31.7748,35.2286]],[{he:'הר הבית',en:'Temple Mount',ru:'Храмовая гора'},[31.7770,35.2357]],[{he:'הר ציון',en:'Mount Zion',ru:'Гора Сион'},[31.7709,35.2290]]];
+let vb = null, sel = null, focusOn = null, mapEl = null, raf = 0;
+const pts = a => a.map(p => P(p).map(v => v.toFixed(1)).join(',')).join(' ');
+function fitVB(list) {
+  const r = mapEl.getBoundingClientRect(), W = Math.max(r.width, 1), H = Math.max(r.height, 1);
+  const xs = list.map(p => P(p)[0]), ys = list.map(p => P(p)[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const padX = 64, padT = 40, padB = 46, aw = Math.max(W - 2 * padX, 80), ah = Math.max(H - padT - padB, 80);
+  const s = Math.max((x1 - x0) / aw, (y1 - y0) / ah, 0.35);
+  vb = { w: W * s, h: H * s, x: (x0 + x1) / 2 - W * s / 2, y: (y0 + y1) / 2 - (padT - padB) * s / 2 - H * s / 2 };
+}
+function scale() { const r = mapEl.getBoundingClientRect(); return vb.w / Math.max(r.width, 1); }
+function renderMap() {
+  app.innerHTML = `<div class="mapview"><div class="mapbox"><svg id="map" role="img" aria-label="${esc(L(UI.tabs.map))}"></svg>
+    <div class="mapctl"><button id="zin" aria-label="+">+</button><button id="zout" aria-label="−">−</button><button id="zme" aria-label="center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+    ${S.test ? `<div class="testflag">${u('testOn')}</div>` : ''}<div id="peek"></div></div>
+    <div class="gpsbar"><div class="txt" id="gtxt"></div><button class="btn ${gpsState === 'off' ? 'primary' : ''}" id="gbtn">${gpsState === 'off' ? u('gpsOn') : u('gpsOff')}</button></div></div>`;
+  mapEl = document.getElementById('map');
+  const r = mapEl.getBoundingClientRect();
+  if (!vb) fitVB(route().map(s => s.ll));
+  else { vb.h = vb.w * r.height / Math.max(r.width, 1); }
+  if (focusOn) { const [x, y] = P(focusOn); vb.x = x - vb.w / 2; vb.y = y - vb.h / 2; if (vb.w > 700) { const f = 500 / vb.w; zoomBy(f, x, y); } focusOn = null; }
+  bindMap(); drawMap(); gpsText(); peek();
+  document.getElementById('gbtn').onclick = () => { if (S.test) { S.test = false; save(); pos = null; gpsState = 'off'; renderMap(); return; } gpsState === 'off' ? gpsStart() : gpsStop(); };
+  document.getElementById('zin').onclick = () => { zoomBy(1 / 1.5); drawMap(); };
+  document.getElementById('zout').onclick = () => { zoomBy(1.5); drawMap(); };
+  document.getElementById('zme').onclick = () => { if (pos) { const [x, y] = P([pos.lat, pos.lon]); vb.x = x - vb.w / 2; vb.y = y - vb.h / 2; } else fitVB(route().map(s => s.ll)); drawMap(); };
+}
+function zoomBy(f, cx, cy) {
+  if (cx == null) { cx = vb.x + vb.w / 2; cy = vb.y + vb.h / 2; }
+  const nw = Math.min(4000, Math.max(110, vb.w * f)); const k = nw / vb.w;
+  vb.x = cx - (cx - vb.x) * k; vb.y = cy - (cy - vb.y) * k; vb.w = nw; vb.h *= k;
+}
+function drawMap() {
+  if (!mapEl || !document.body.contains(mapEl)) return;
+  const s = scale(), r = route(), dirAttr = S.lang === 'he' ? 'rtl' : 'ltr';
+  mapEl.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const css = getComputedStyle(document.documentElement);
+  const C = n => css.getPropertyValue(n).trim();
+  let g = `<rect x="${vb.x - 2000}" y="${vb.y - 2000}" width="${vb.w + 4000}" height="${vb.h + 4000}" fill="${C('--stone')}"/>`;
+  g += `<polygon points="${pts(WALL)}" fill="${C('--bg')}" stroke="${C('--mute')}" stroke-width="${7 * s}" stroke-linejoin="round" opacity=".95"/>`;
+  g += `<polygon points="${pts(MOUNT)}" fill="${C('--goldSoft')}" stroke="${C('--gold')}" stroke-width="${1.5 * s}"/>`;
+  const dome = P([31.77806, 35.23528]); g += `<circle cx="${dome[0]}" cy="${dome[1]}" r="${Math.max(9, 7 * s)}" fill="${C('--goldHi')}" stroke="${C('--gold')}" stroke-width="${1.5 * s}"/>`;
+  const fs = 12 * s;
+  QUART.forEach(([n, ll]) => { const [x, y] = P(ll); g += `<text x="${x}" y="${y}" font-size="${fs * 1.05}" text-anchor="middle" fill="${C('--mute')}" opacity=".75" font-family="Rubik,sans-serif" font-weight="500" direction="${dirAttr}" style="paint-order:stroke" stroke="${C('--bg')}" stroke-width="${3 * s}">${esc(L(n))}</text>`; });
+  GATES.forEach(([n, ll]) => { const [x, y] = P(ll); g += `<rect x="${x - 4 * s}" y="${y - 4 * s}" width="${8 * s}" height="${8 * s}" fill="${C('--card')}" stroke="${C('--mute')}" stroke-width="${1.5 * s}" transform="rotate(45 ${x} ${y})"/>`; });
+  g += `<polyline points="${pts(VIA)}" fill="none" stroke="${C('--blue')}" stroke-width="${5 * s}" stroke-opacity=".28" stroke-linecap="round" stroke-linejoin="round"/>`;
+  g += `<polyline points="${pts(r.map(x => x.ll))}" fill="none" stroke="${C('--ink')}" stroke-width="${2 * s}" stroke-dasharray="${5 * s} ${5 * s}" stroke-opacity=".55" stroke-linejoin="round"/>`;
+  const showLabels = s < 0.9;
+  r.forEach((st, i) => {
+    const [x, y] = P(st.ll), rr = (sel === st.id ? 17 : 13) * s, v = S.visited.includes(st.id);
+    const fill = st.kind === 'bonus' ? C('--card') : st.kind === 'food' ? C('--gold') : C('--blue');
+    const tc = st.kind === 'bonus' ? C('--blue') : st.kind === 'food' ? '#fff' : C('--blueInk');
+    g += `<g data-id="${st.id}" style="cursor:pointer" opacity="${v && sel !== st.id ? .62 : 1}">`;
+    if (sel === st.id) g += `<circle cx="${x}" cy="${y}" r="${rr + 6 * s}" fill="${C('--goldHi')}" fill-opacity=".45"/>`;
+    g += `<circle cx="${x}" cy="${y}" r="${rr}" fill="${fill}" stroke="${st.kind === 'bonus' ? C('--blue') : '#fff'}" stroke-width="${2.5 * s}"/><text x="${x}" y="${y + 4.5 * s}" font-size="${13 * s}" text-anchor="middle" fill="${tc}" font-family="Rubik,sans-serif" font-weight="700">${i + 1}</text>`;
+    if (showLabels || sel === st.id) g += `<text x="${x}" y="${y + rr + 14 * s}" font-size="${12.5 * s}" text-anchor="middle" fill="${C('--ink')}" font-family="Rubik,sans-serif" font-weight="500" direction="${dirAttr}" style="paint-order:stroke" stroke="${C('--bg')}" stroke-width="${4 * s}">${esc(L(st.title).length > 34 ? L(st.title).slice(0, 32) + '…' : L(st.title))}</text>`;
+    g += `</g>`;
+  });
+  if (pos) { const [x, y] = P([pos.lat, pos.lon]); g += `<circle cx="${x}" cy="${y}" r="${Math.max(pos.acc || 0, 6 * s)}" fill="${C('--goldHi')}" fill-opacity=".16" stroke="${C('--gold')}" stroke-opacity=".5" stroke-width="${1 * s}" pointer-events="none"/><circle cx="${x}" cy="${y}" r="${9 * s}" fill="${C('--goldHi')}" stroke="#fff" stroke-width="${3 * s}" pointer-events="none"/>`; }
+  mapEl.innerHTML = g;
+}
+function sched() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; drawMap(); }); }
+function bindMap() {
+  const ptrs = new Map(); let moved = false, lastD = 0;
+  const toMap = (cx, cy) => { const r = mapEl.getBoundingClientRect(), s = scale(); return [vb.x + (cx - r.left) * s, vb.y + (cy - r.top) * s]; };
+  mapEl.addEventListener('pointerdown', e => { mapEl.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptrs.size === 1) moved = false; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; lastD = Math.hypot(a.x - b.x, a.y - b.y); } });
+  mapEl.addEventListener('pointermove', e => {
+    const p = ptrs.get(e.pointerId); if (!p) return;
+    if (ptrs.size === 1) { const s = scale(), dx = e.clientX - p.x, dy = e.clientY - p.y; if (Math.abs(dx) + Math.abs(dy) > 1) { vb.x -= dx * s; vb.y -= dy * s; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; } }
+    p.x = e.clientX; p.y = e.clientY;
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (lastD > 0 && d > 0) { const [cx, cy] = toMap((a.x + b.x) / 2, (a.y + b.y) / 2); zoomBy(lastD / d, cx, cy); } lastD = d; moved = true; }
+    sched();
+  });
+  const up = e => {
+    if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
+    if (ptrs.size === 0 && !moved && e.type === 'pointerup') {
+      const el = document.elementFromPoint(e.clientX, e.clientY); const g = el && el.closest && el.closest('[data-id]');
+      if (g) { sel = g.dataset.id; drawMap(); peek(); }
+      else if (S.test) { const [x, y] = toMap(e.clientX, e.clientY); const [la, lo] = unP(x, y); pos = { lat: la, lon: lo, acc: 8 }; onPos(); }
+      else if (sel) { sel = null; drawMap(); peek(); }
+    }
+    if (ptrs.size < 2) lastD = 0;
+  };
+  mapEl.addEventListener('pointerup', up); mapEl.addEventListener('pointercancel', up);
+  mapEl.addEventListener('wheel', e => { e.preventDefault(); const [cx, cy] = toMap(e.clientX, e.clientY); zoomBy(e.deltaY > 0 ? 1.15 : 1 / 1.15, cx, cy); sched(); }, { passive: false });
+}
+function peek() {
+  const el = document.getElementById('peek'); if (!el) return;
+  if (!sel) { el.innerHTML = ''; return; }
+  const r = route(), i = r.findIndex(x => x.id === sel), s = byId[sel];
+  el.innerHTML = `<div class="card peek"><span class="n">${i + 1}</span><span class="t"><b>${esc(L(s.title))}</b><span>${esc(L(s.place))}${pos ? ' · ' + fmtD(dist([pos.lat, pos.lon], s.ll)) : ''}</span></span><button class="btn primary" id="pk">${u('open')}</button></div>`;
+  document.getElementById('pk').onclick = () => openStop(sel);
+}
+function nearest() { if (!pos) return null; let best = null; route().forEach(s => { const d = dist([pos.lat, pos.lon], s.ll); if (!best || d < best.d) best = { s, d }; }); return best; }
+function gpsText() {
+  const el = document.getElementById('gtxt'); if (!el) return;
+  if (gpsState === 'off' && !pos) el.textContent = u('gpsIdle');
+  else if (gpsState === 'wait' && !pos) el.textContent = u('gpsWait');
+  else if (gpsState === 'err' && !pos) el.textContent = u('gpsErr');
+  else if (pos) { const n = nearest(); el.innerHTML = `<b>${u('nearest')}: ${esc(L(n.s.title))}</b>${fmtD(n.d)}${pos.acc ? ' · ' + u('acc') + ' ±' + Math.round(pos.acc) + ' ' + u('m') : ''}`; }
+  const b = document.getElementById('gbtn'); if (b) { b.textContent = S.test ? u('testOff') : gpsState === 'off' ? u('gpsOn') : u('gpsOff'); b.classList.toggle('primary', gpsState === 'off' && !S.test); }
+}
+function gpsStart() {
+  if (!navigator.geolocation) { gpsState = 'err'; gpsText(); return; }
+  gpsState = 'wait'; gpsText();
+  watchId = navigator.geolocation.watchPosition(p => { gpsState = 'on'; pos = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy }; onPos(); },
+    () => { gpsState = 'err'; gpsText(); }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 25000 });
+}
+function gpsStop() { if (watchId != null) navigator.geolocation.clearWatch(watchId); watchId = null; gpsState = 'off'; pos = null; drawMap(); gpsText(); peek(); }
+function onPos() {
+  if (S.tab === 'map' && !S.stop) { drawMap(); gpsText(); peek(); }
+  const n = nearest(); if (!n) return;
+  const near = n.d < 35 + Math.min(pos.acc || 0, 40) / 2;
+  if (near && lastArrived !== n.s.id && S.stop !== n.s.id) { lastArrived = n.s.id; arrive(n.s); }
+}
+function arrive(s) {
+  const el = document.getElementById('arrive');
+  el.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4" fill="#fff"/></svg><span class="t">${u('arrived')}<b>${esc(L(s.title))}</b></span><button class="btn" id="aOpen">${u('open')}</button><button class="x" id="aX" aria-label="close">×</button>`;
+  el.hidden = false;
+  try { navigator.vibrate && navigator.vibrate(120); } catch (e) {}
+  document.getElementById('aOpen').onclick = () => { el.hidden = true; openStop(s.id); };
+  document.getElementById('aX').onclick = () => { el.hidden = true; };
+  clearTimeout(arrive.t); arrive.t = setTimeout(() => el.hidden = true, 20000);
+}
+
+// ---------- misc ----------
+function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2600); }
+async function prepOffline() {
+  const b = document.getElementById('offBtn'); const urls = Object.values(D.IMG).map(i => i.u); let n = 0;
+  await Promise.all(urls.map(x => fetch(x, { mode: 'no-cors' }).catch(() => {}).then(() => { n++; if (b) b.textContent = u('offlineBusy', { n, N: urls.length }); })));
+  if (b) b.textContent = u('offlineDone'); toast(u('offlineDone'));
+}
+document.querySelectorAll('.langs button').forEach(b => b.onclick = () => { const y = app.scrollTop; S.lang = b.dataset.lang; save(); render(); app.scrollTop = y; });
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go({ tab: b.dataset.tab, stop: null }));
+window.addEventListener('resize', () => { if (S.tab === 'map' && !S.stop && mapEl) { const r = mapEl.getBoundingClientRect(); vb.h = vb.w * r.height / Math.max(r.width, 1); drawMap(); } });
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => drawMap());
+if (S.test && S.tab === 'map') { /* test mode survives reload */ }
+render();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
