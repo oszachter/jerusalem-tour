@@ -46,6 +46,10 @@ a{color:var(--blue)}
 @media (prefers-color-scheme:dark){.langs{background:rgba(0,0,0,.18)}}
 .langs button{border:0;background:none;color:inherit;font-size:13px;font-weight:500;padding:6px 10px;border-radius:999px;min-height:32px}
 .langs button[aria-pressed=true]{background:#fff;color:var(--head)}
+.fsbtn{border:0;background:rgba(255,255,255,.14);color:inherit;border-radius:999px;min-width:44px;height:38px;font-weight:700;font-size:17px;display:inline-flex;align-items:baseline;justify-content:center;gap:1px;padding:0 10px;margin-inline-end:6px}
+.fsbtn small{font-size:12px}
+@media (prefers-color-scheme:dark){.fsbtn{background:rgba(0,0,0,.18)}}
+.wrap,.stopbar,.peek,.gpsbar{zoom:var(--fs,1)}
 .ribbon{display:flex;align-items:center;gap:10px;font-size:12.5px;line-height:1.3}
 .ribbon .rt{flex:1}
 .ribbon svg{flex:none}
@@ -54,6 +58,7 @@ a{color:var(--blue)}
 <header class="top">
   <div class="row">
     <div class="brand"><b id="tTitle">אורות בעיר העתיקה</b><span id="tSub"></span></div>
+    <button class="fsbtn" id="fsBtn" aria-label="Text size">A<small>A</small></button>
     <div class="langs" role="group" aria-label="Language">
       <button data-lang="he" aria-pressed="true">עב</button><button data-lang="en">EN</button><button data-lang="ru">RU</button>
     </div>
@@ -107,15 +112,20 @@ h2.sec{font-size:22px;margin:22px 0 10px;line-height:1.15}
 .peek .t{flex:1;line-height:1.3}
 .peek .t b{display:block;font-family:"Frank Ruhl Libre",Georgia,serif;font-size:17px}
 .peek .t span{font-size:13px;color:var(--mute)}
-.testflag{position:absolute;top:10px;inset-inline-start:10px;background:var(--gold);color:#fff;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;max-width:70%}
+.mapnotes{position:absolute;top:10px;inset-inline-start:10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:70%;pointer-events:none}
+.legend{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:10px;padding:5px 9px;font-size:11.5px;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.legend i{display:inline-block;width:20px;height:0;border-top:4px solid var(--blue);vertical-align:middle;margin-inline-end:6px;border-radius:2px}
+.legend i.o{border-top-style:dashed;border-top-width:3px}
+.legend i.w{border-top-color:var(--gold)}
+.testflag{background:var(--gold);color:#fff;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;max-width:70%}
 </style>
 
 <style>
 /* route list */
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--stone);padding:4px;border-radius:14px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--stone);padding:4px;border-radius:14px}
 .seg button{border:0;background:none;border-radius:11px;padding:9px 8px;text-align:center;min-height:44px;line-height:1.25}
-.seg button b{display:block;font-size:15px}
-.seg button span{font-size:12px;color:var(--mute)}
+.seg button b{display:block;font-size:14.5px}
+.seg button span{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:var(--shadow)}
 .sum{margin:12px 2px 6px;font-size:14px;color:var(--mute)}
 .stoplist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -208,6 +218,22 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;co
 .qopts .btn.right{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
 .qopts .btn.wrong{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
 .qex{margin-top:12px;padding:12px 14px}
+.qdots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.qdots button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font-size:13px;font-weight:600;padding:0}
+.qdots button.ans{background:var(--blue);border-color:var(--blue);color:var(--blueInk)}
+.qdots button.cur{box-shadow:0 0 0 3px var(--goldHi)}
+.qopts .btn.sel{border:2px solid var(--blue);background:var(--blueSoft);font-weight:700}
+.qnav{display:flex;gap:8px;margin-top:16px}.qnav .btn{flex:1}.qnav .btn:disabled{opacity:.4}
+.qfin{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.qres{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:10px}
+.qres li{padding:12px 14px;border-inline-start:5px solid var(--line)}
+.qres li.ok{border-inline-start-color:var(--ok)}.qres li.bad{border-inline-start-color:var(--bad)}
+.qres .qh{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--mute)}
+.qres li.ok .qm{color:var(--ok)}.qres li.bad .qm{color:var(--bad)}
+.qres p{margin:5px 0;font-size:14.5px;line-height:1.45}
+.qres .qt{font-weight:600;font-size:15.5px}
+.qres .yours b{color:var(--bad)}.qres .right b{color:var(--ok)}
+.qres .ex{color:var(--mute)}
 .score{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:64px;font-weight:900;color:var(--gold);line-height:1;margin:10px 0}
 </style>
 
@@ -222,6 +248,7 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;co
 <div id="arrive" class="arrive" hidden></div>
 <div id="toast" class="toast" hidden></div>
 
+<script src="geo.js"></script>
 <script src="data.js"></script>
 <script>
 {
@@ -230,8 +257,12 @@ const UI = {
   title: {he:'אורות בעיר העתיקה',en:'Lights of the Old City',ru:'Огни Старого города'},
   sub: {he:'חנוכה וחג המולד בירושלים',en:'Hanukkah & Christmas in Jerusalem',ru:'Ханука и Рождество в Иерусалиме'},
   tabs: {map:{he:'מפה',en:'Map',ru:'Карта'},route:{he:'מסלול',en:'Route',ru:'Маршрут'},case:{he:'תיק חקירה',en:'Case file',ru:'Расследование'},quiz:{he:'חידון',en:'Quiz',ru:'Викторина'}},
-  rain:{he:'מסלול גשם',en:'Rain route',ru:'Маршрут в дождь'}, rainD:{he:'קודם בפנים · מסיימים בשער יפו',en:'Indoors first · ends at Jaffa Gate',ru:'Сначала крытое · финиш у Яффских ворот'},
-  dry:{he:'מסלול יבש',en:'Dry route',ru:'Сухой маршрут'}, dryD:{he:'טיילת החומות והר ציון קודם',en:'Ramparts & Mount Zion first',ru:'Сначала стены и Сион'},
+  day1:{he:'יום 1 · 7.12',en:'Day 1 · 7 Dec',ru:'День 1 · 7.12'}, day1D:{he:'נוטרדאם, שער יפו, מגדל דוד',en:'Notre Dame, Jaffa Gate, Tower of David',ru:'Нотр-Дам, Яффские ворота, Башня Давида'},
+  day2:{he:'יום 2 · 8.12',en:'Day 2 · 8 Dec',ru:'День 2 · 8.12'}, day2D:{he:'החומות, ויה דולורוזה, הר ציון',en:'The walls, Via Dolorosa, Mount Zion',ru:'Стены, Виа Долороза, Сион'},
+  eve:{he:'ערב · 8.12',en:'Evening · 8 Dec',ru:'Вечер · 8.12'}, eveD:{he:'סיור חנוכיות ברובע היהודי',en:'Hanukkiot in the Jewish Quarter',ru:'Ханукии в Еврейском квартале'},
+  endDay1:{he:'סוף יום 1 – נתראה מחר!',en:'End of day 1 — see you tomorrow!',ru:'Конец первого дня — до завтра!'}, endDay2:{he:'לסיור החנוכיות בערב',en:'On to the evening hanukkiot walk',ru:'К вечерней прогулке по ханукиям'},
+  lgRoute:{he:'המסלול',en:'Route',ru:'Маршрут'}, lgOpt:{he:'בונוס (אפשר לדלג)',en:'Bonus (optional)',ru:'Бонус (по желанию)'}, lgWall:{he:'על החומה',en:'On the wall',ru:'По стене'},
+  fs:{he:'גודל טקסט',en:'Text size',ru:'Размер текста'}, fs0:{he:'רגיל',en:'normal',ru:'обычный'}, fs1:{he:'גדול',en:'large',ru:'крупный'}, fs2:{he:'ענק',en:'huge',ru:'очень крупный'},
   stops:{he:'תחנות',en:'stops',ru:'остановок'}, atStops:{he:'בתחנות',en:'at the stops',ru:'на остановках'}, withBonus:{he:'עם הבונוסים',en:'with bonuses',ru:'с бонусами'}, walking:{he:'לא כולל הליכה',en:'walking not included',ru:'без учёта ходьбы'},
   bonus:{he:'בונוס',en:'Bonus',ru:'Бонус'}, food:{he:'אוכל',en:'Food',ru:'Еда'}, ticket:{he:'בתשלום',en:'Paid entry',ru:'Платно'}, min:{he:'דק׳',en:'min',ru:'мин'},
   m:{he:'מ׳',en:'m',ru:'м'}, km:{he:'ק״מ',en:'km',ru:'км'},
@@ -255,9 +286,14 @@ const UI = {
   photo:{he:'צילום',en:'Photo',ru:'Фото'},
   locked:{he:'ייפתח בתחנה:',en:'Opens at:',ru:'Откроется на остановке:'}, yourVote:{he:'מה דעתכם? הצביעו',en:'What do you think? Vote',ru:'А как думаете вы? Голосуйте'},
   reveal:{he:'מה אומרים ההיסטוריונים?',en:'What do historians say?',ru:'Что говорят историки?'}, voteFirst:{he:'קודם מצביעים…',en:'Vote first…',ru:'Сначала голосуйте…'},
-  qOf:{he:'שאלה {n} מתוך {N}',en:'Question {n} of {N}',ru:'Вопрос {n} из {N}'}, qNext:{he:'לשאלה הבאה',en:'Next question',ru:'Следующий вопрос'}, qDone:{he:'לתוצאה',en:'See your score',ru:'К результату'},
+  qOf:{he:'שאלה {n} מתוך {N}',en:'Question {n} of {N}',ru:'Вопрос {n} из {N}'}, qNext:{he:'הבאה',en:'Next',ru:'Дальше'}, qSkip:{he:'דלג',en:'Skip',ru:'Пропустить'}, qPrev:{he:'הקודמת',en:'Back',ru:'Назад'},
+  qFinish:{he:'סיום וחשיפת התשובות',en:'Finish & reveal the answers',ru:'Завершить и открыть ответы'}, qAnswered:{he:'נענו {a} מתוך {N}',en:'{a} of {N} answered',ru:'Отвечено {a} из {N}'},
+  qLeft:{he:'עוד {k} שאלות בלי תשובה (מסומנות בלבן למעלה).',en:'{k} questions still unanswered (shown in white above).',ru:'Без ответа ещё {k} (белые кружки вверху).'},
+  qRevealAnyway:{he:'לחשוף בכל זאת',en:'Reveal anyway',ru:'Всё равно открыть'}, qGoUnans:{he:'לשאלה הראשונה שלא נענתה',en:'Go to the first unanswered',ru:'К первому вопросу без ответа'},
+  qReview:{he:'התשובות',en:'The answers',ru:'Ответы'}, qYour:{he:'ענית',en:'You answered',ru:'Ваш ответ'}, qCorrect:{he:'התשובה הנכונה',en:'Correct answer',ru:'Правильный ответ'}, qNone:{he:'לא ענית על השאלה הזאת',en:'You didn’t answer this one',ru:'Вы не ответили на этот вопрос'},
+  qHint:{he:'אפשר לדלג ולחזור. התשובות ייחשפו בסוף.',en:'You can skip and come back. Answers are revealed at the end.',ru:'Можно пропускать и возвращаться. Ответы откроются в конце.'},
   qScore:{he:'תשובות נכונות מתוך {N}',en:'correct out of {N}',ru:'верных из {N}'}, qAgain:{he:'עוד פעם',en:'Play again',ru:'Ещё раз'}, quizT:{he:'החידון הגדול',en:'The Big Quiz',ru:'Большая викторина'},
-  quizIntro:{he:'{N} שאלות על כל מה שראינו היום. מי יודע הכי הרבה?',en:'{N} questions about everything we saw today. Who knows the most?',ru:'{N} вопросов обо всём, что мы видели сегодня. Кто знает больше всех?'},
+  quizIntro:{he:'{N} שאלות על כל מה שראינו ביומיים. מי יודע הכי הרבה?',en:'{N} questions about everything we saw over the two days. Who knows the most?',ru:'{N} вопросов обо всём, что мы видели за два дня. Кто знает больше всех?'},
   hanDay:{he:'חנוכה, יום {n}',en:'Hanukkah, day {n}',ru:'Ханука, день {n}'}, hanEve:{he:'הערב נר ראשון של חנוכה',en:'Tonight: the first Hanukkah candle',ru:'Сегодня вечером — первая свеча Хануки'},
   candles:{he:'הערב: {c} נרות',en:'tonight {c} candles',ru:'вечером {c}'}, lastDay:{he:'יום אחרון – זאת חנוכה',en:'last day — Zot Hanukkah',ru:'последний день'},
   toXmas:{he:'עוד {d} ימים לחג המולד',en:'{d} days to Christmas',ru:'до Рождества {d}'}, xmasDay:{he:'חג מולד שמח!',en:'Merry Christmas!',ru:'С Рождеством!'}
@@ -265,9 +301,16 @@ const UI = {
 const NUM_PLURAL_RU = (n, one, few, many) => { const a = n % 10, b = n % 100; if (a === 1 && b !== 11) return one; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few; return many; };
 
 // ---------- state ----------
-const KEY = 'oldcitylights.v1';
-let S = { lang: 'he', route: 'rain', tab: 'map', stop: null, visited: [], checks: {}, game: {}, vote: null, verdict: false, quiz: { i: 0, picks: [] }, test: false };
-try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(S, s); } catch (e) {}
+const KEY = 'oldcitylights.v2';
+let S = { lang: 'he', route: '', routeOn: '', tab: 'map', stop: null, visited: [], checks: {}, game: {}, quiz: { i: 0, picks: [], done: false }, test: false, fs: 0 };
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(S, s); else { const o = JSON.parse(localStorage.getItem('oldcitylights.v1') || 'null'); if (o && o.lang) S.lang = o.lang; } } catch (e) {}
+const ymd = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+function routeByDate() { const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate()), d2 = new Date(2026, 11, 8); if (t < d2) return 'day1'; if (+t === +d2) return n.getHours() >= 16 ? 'eve' : 'day2'; return 'day2'; }
+if (!window.TOUR.routes[S.route] || S.routeOn !== ymd(new Date())) { S.route = routeByDate(); S.routeOn = ''; }
+if (!S.quiz || !Array.isArray(S.quiz.picks)) S.quiz = { i: 0, picks: [], done: false };
+const FS = [1, 1.15, 1.3];
+const applyFs = () => document.documentElement.style.setProperty('--fs', FS[S.fs] || 1);
+applyFs();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const L = o => (o && (o[S.lang] ?? o.en)) || '';
 const u = (k, vars) => { let s = L(UI[k]); if (vars) for (const v in vars) s = s.replace('{' + v + '}', vars[v]); return s; };
@@ -276,6 +319,7 @@ const byId = Object.fromEntries(D.stops.map(s => [s.id, s]));
 const route = () => D.routes[S.route].map(id => byId[id]);
 const kindOf = s => s.kind === 'food' ? 'food' : (s.bonusIn && s.bonusIn[S.route]) ? 'bonus' : s.kind;
 if (!['map', 'route', 'quiz'].includes(S.tab)) S.tab = 'map';
+if (S.stop && !byId[S.stop]) S.stop = null;
 const app = document.getElementById('app');
 
 // ---------- geo ----------
@@ -317,6 +361,7 @@ function header() {
   document.getElementById('tSub').textContent = u('sub');
   document.title = u('title');
   document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
+  document.getElementById('fsBtn').setAttribute('aria-label', u('fs'));
   document.querySelectorAll('#tabs button').forEach(b => { b.querySelector('span').textContent = L(UI.tabs[b.dataset.tab]); b.toggleAttribute('aria-current', false); if (b.dataset.tab === S.tab && !S.stop) b.setAttribute('aria-current', 'page'); });
   ribbon();
 }
@@ -326,7 +371,6 @@ function render() {
   header();
   if (S.stop) return renderStop(byId[S.stop]);
   if (S.tab === 'route') return renderRoute();
-  if (S.tab === 'case') return renderCase();
   if (S.tab === 'quiz') return renderQuiz();
   return renderMap();
 }
@@ -346,8 +390,7 @@ function renderRoute() {
   const hrs = m => (m / 60).toFixed(1).replace('.0', '') + (S.lang === 'he' ? ' שעות' : S.lang === 'ru' ? ' ч' : ' h');
   app.innerHTML = `<div class="wrap">
     <div class="seg" role="group">
-      <button data-route="rain" aria-pressed="${S.route === 'rain'}"><b>${u('rain')}</b><span>${u('rainD')}</span></button>
-      <button data-route="dry" aria-pressed="${S.route === 'dry'}"><b>${u('dry')}</b><span>${u('dryD')}</span></button>
+      ${['day1', 'day2', 'eve'].map(k => `<button data-route="${k}" aria-pressed="${S.route === k}"><b>${u(k)}</b><span>${u(k + 'D')}</span></button>`).join('')}
     </div>
     <p class="sum">${r.length} ${u('stops')} · ~${hrs(core)} ${u('atStops')} · ~${hrs(all)} ${u('withBonus')} (${u('walking')})</p>
     <ol class="stoplist">${r.map((s, i) => {
@@ -361,11 +404,11 @@ function renderRoute() {
       <button class="btn" id="resetBtn">${u('reset')}</button>
     </div>
     <p class="credits">${u('credits')}</p></div>`;
-  app.querySelectorAll('[data-route]').forEach(b => b.onclick = () => go({ route: b.dataset.route }));
+  app.querySelectorAll('[data-route]').forEach(b => b.onclick = () => { vb = null; sel = null; go({ route: b.dataset.route, routeOn: ymd(new Date()) }); });
   app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openStop(b.dataset.open));
   document.getElementById('offBtn').onclick = prepOffline;
   document.getElementById('testBtn').onclick = () => { S.test = !S.test; save(); if (S.test) go({ tab: 'map' }); else render(); };
-  document.getElementById('resetBtn').onclick = () => { S.visited = []; S.checks = {}; S.game = {}; S.vote = null; S.verdict = false; S.quiz = { i: 0, picks: [] }; save(); toast('✓'); };
+  document.getElementById('resetBtn').onclick = () => { S.visited = []; S.checks = {}; S.game = {}; S.quiz = { i: 0, picks: [], done: false }; save(); toast('✓'); };
 }
 function openStop(id) {
   if (!S.visited.includes(id)) S.visited.push(id);
@@ -402,64 +445,69 @@ function renderStop(s) {
   if (s.look && s.look.length) h += `<section class="card look"><h3>${u('look')}</h3>${s.look.map((l, li) => ck(s.id + ':' + li, L(l))).join('')}</section>`;
   if (s.quotes && s.quotes.length) h += `<section class="quotes"><h3>${u('quotes')}</h3>${s.quotes.map(q => `<blockquote lang="${/[֐-׿]/.test(L(q.text)) ? 'he' : /Stille/.test(L(q.text)) ? 'de' : S.lang}" dir="${/[֐-׿]/.test(L(q.text)) ? 'rtl' : 'ltr'}"><p>${esc(L(q.text))}</p><cite dir="${S.lang === 'he' ? 'rtl' : 'ltr'}">${esc(L(q.src))}</cite></blockquote>`).join('')}</section>`;
   if (s.spark) h += `<aside class="spark ${s.spark.t}">${sparkIcon(s.spark.t)}<div><b>${u(s.spark.t)}</b><p>${esc(L(s.spark.text))}</p></div></aside>`;
-  if (s.clues) h += s.clues.map(cid => { const c = D.kase.clues.find(x => x.id === cid); return `<aside class="clue"><b>${u('clue')}</b><p>${esc(L(c.text))}</p><button class="btn" data-case>${u('openCase')}</button></aside>`; }).join('');
   h += `<div class="nav2">${prev ? `<button class="btn" data-open="${prev.id}"><small>${u('prev')}</small><span>${esc(L(prev.title))}</span></button>` : '<span></span>'}
-    ${next ? `<button class="btn primary next" data-open="${next.id}"><small style="color:inherit;opacity:.8">${u('next')}</small><span>${esc(L(next.title))}</span></button>` : `<button class="btn gold next" data-tabgo="quiz"><span>${u('end')}</span></button>`}</div></article>`;
+    ${next ? `<button class="btn primary next" data-open="${next.id}"><small style="color:inherit;opacity:.8">${u('next')}</small><span>${esc(L(next.title))}</span></button>`
+      : S.route === 'day1' ? `<button class="btn gold next" data-nextroute="day2"><span>${u('endDay1')}</span></button>`
+      : S.route === 'day2' ? `<button class="btn gold next" data-nextroute="eve"><span>${u('endDay2')}</span></button>`
+      : `<button class="btn gold next" data-tabgo="quiz"><span>${u('end')}</span></button>`}</div></article>`;
   app.innerHTML = h;
   document.getElementById('bk').onclick = () => go({ stop: null, tab: 'route' });
   document.getElementById('mp').onclick = () => { sel = s.id; focusOn = s.ll; go({ stop: null, tab: 'map' }); };
   app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openStop(b.dataset.open));
   app.querySelectorAll('[data-tabgo]').forEach(b => b.onclick = () => go({ stop: null, tab: b.dataset.tabgo }));
-  app.querySelectorAll('[data-case]').forEach(b => b.onclick = () => go({ stop: null, tab: 'case' }));
+  app.querySelectorAll('[data-nextroute]').forEach(b => b.onclick = () => { vb = null; sel = null; go({ stop: null, tab: 'route', route: b.dataset.nextroute, routeOn: ymd(new Date()) }); });
   app.querySelectorAll('[data-ck]').forEach(c => c.onchange = () => { S.checks[c.dataset.ck] = c.checked; save(); c.closest('.check').classList.toggle('on', c.checked); });
   app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.game[b.dataset.g] = b.dataset.v; save(); const y = app.scrollTop; renderStop(s); app.scrollTop = y; });
 }
 
-// ---- case file
-function renderCase() {
-  const K = D.kase; const vis = id => S.visited.includes(id);
-  let h = `<div class="wrap case"><h1>${esc(L(K.title))}</h1><p>${esc(L(K.intro))}</p><ol class="clues">${K.clues.map((c, i) => {
-    const open = vis(c.stop);
-    return `<li class="card ${open ? '' : 'locked'}"><span class="ic">${i + 1}</span><span>${open ? esc(L(c.text)) : `${u('locked')} <b>${esc(L(byId[c.stop].title))}</b>`}</span></li>`; }).join('')}</ol>
-    <h2 class="sec">${u('yourVote')}</h2><div class="vote">
-      <button class="btn" data-vote="A" aria-pressed="${S.vote === 'A'}">A · ${esc(L(K.optA))}</button>
-      <button class="btn" data-vote="B" aria-pressed="${S.vote === 'B'}">B · ${esc(L(K.optB))}</button></div>
-    <button class="btn gold" id="rv" ${S.vote ? '' : 'disabled'}>${S.vote ? u('reveal') : u('voteFirst')}</button>
-    ${S.verdict ? `<div class="card verdict"><p style="margin:0">${esc(L(K.verdict))}</p></div>` : ''}</div>`;
-  app.innerHTML = h;
-  app.querySelectorAll('[data-vote]').forEach(b => b.onclick = () => go({ vote: b.dataset.vote }));
-  document.getElementById('rv').onclick = () => { if (S.vote) go({ verdict: true }); };
-}
-
-// ---- quiz
+// ---- quiz: answer in any order, answers revealed at the end
 function renderQuiz() {
-  const Qs = D.quiz, q = S.quiz, N = Qs.length;
-  if (q.i >= N) {
-    const sc = q.picks.filter((p, i) => p === Qs[i].a).length;
-    app.innerHTML = `<div class="wrap quiz"><h1>${u('quizT')}</h1><div class="score">${sc}/${N}</div><p>${u('qScore', { N })}</p><button class="btn primary" id="again">${u('qAgain')}</button></div>`;
-    document.getElementById('again').onclick = () => go({ quiz: { i: 0, picks: [] } });
+  const Qs = D.quiz, N = Qs.length, q = S.quiz;
+  const has = k => q.picks[k] != null;
+  const nAns = Qs.filter((_, k) => has(k)).length;
+  if (q.done) {
+    const sc = Qs.filter((Q, k) => q.picks[k] === Q.a).length;
+    app.innerHTML = `<div class="wrap quiz"><h1>${u('quizT')}</h1><div class="score">${sc}/${N}</div><p>${u('qScore', { N })}</p>
+      <h2 class="sec">${u('qReview')}</h2><ol class="qres">${Qs.map((Q, k) => {
+        const p = q.picks[k], ok = p === Q.a, st = p == null ? 'none' : ok ? 'ok' : 'bad';
+        return `<li class="card ${st}"><div class="qh"><span class="qn">${k + 1}</span><span class="qm">${p == null ? '–' : ok ? '✓' : '✗'}</span></div>
+        <p class="qt">${esc(L(Q.q))}</p>
+        ${ok ? '' : p == null ? `<p class="ex"><i>${u('qNone')}</i></p>` : `<p class="yours"><b>${u('qYour')}:</b> ${esc(L(Q.opts[p]))}</p>`}
+        <p class="right"><b>${u('qCorrect')}:</b> ${esc(L(Q.opts[Q.a]))}</p><p class="ex">${esc(L(Q.ex))}</p></li>`; }).join('')}</ol>
+      <button class="btn primary" id="again">${u('qAgain')}</button></div>`;
+    document.getElementById('again').onclick = () => go({ quiz: { i: 0, picks: [], done: false } });
     return;
   }
-  const Q = Qs[q.i], pick = q.picks[q.i];
-  let h = `<div class="wrap quiz"><h1>${u('quizT')}</h1>${q.i === 0 && pick == null ? `<p class="muted">${u('quizIntro', { N })}</p>` : ''}
-    <div class="muted" style="font-size:13px">${u('qOf', { n: q.i + 1, N })}</div><div class="bar"><i style="width:${(q.i / N) * 100}%"></i></div>
-    <div class="qq">${esc(L(Q.q))}</div><div class="qopts">${Q.opts.map((o, oi) => {
-      let c = ''; if (pick != null) { if (oi === Q.a) c = 'right'; else if (oi === pick) c = 'wrong'; }
-      return `<button class="btn ${c}" data-q="${oi}" ${pick != null ? 'disabled' : ''}>${esc(L(o))}</button>`; }).join('')}</div>`;
-  if (pick != null) h += `<div class="card qex"><b class="${pick === Q.a ? '' : ''}" style="color:var(--${pick === Q.a ? 'ok' : 'bad'})">${pick === Q.a ? u('right') : u('wrong')}</b> ${esc(L(Q.ex))}</div>
-    <div style="margin-top:14px"><button class="btn primary" id="qn">${q.i < N - 1 ? u('qNext') : u('qDone')}</button></div>`;
-  app.innerHTML = h + '</div>';
-  app.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { S.quiz.picks[S.quiz.i] = +b.dataset.q; save(); renderQuiz(); });
-  const qn = document.getElementById('qn'); if (qn) qn.onclick = () => { S.quiz.i++; save(); renderQuiz(); app.scrollTop = 0; };
+  const i = Math.min(Math.max(q.i | 0, 0), N - 1), Q = Qs[i], pick = q.picks[i];
+  let h = `<div class="wrap quiz"><h1>${u('quizT')}</h1>${nAns === 0 ? `<p class="muted">${u('quizIntro', { N })} ${u('qHint')}</p>` : ''}
+    <div class="qdots" role="group">${Qs.map((_, k) => `<button data-qi="${k}" class="${has(k) ? 'ans' : ''} ${k === i ? 'cur' : ''}" aria-label="${u('qOf', { n: k + 1, N })}" ${k === i ? 'aria-current="step"' : ''}>${k + 1}</button>`).join('')}</div>
+    <div class="muted" style="font-size:13px">${u('qOf', { n: i + 1, N })}</div>
+    <div class="qq">${esc(L(Q.q))}</div><div class="qopts">${Q.opts.map((o, oi) => `<button class="btn ${pick === oi ? 'sel' : ''}" data-q="${oi}" aria-pressed="${pick === oi}">${esc(L(o))}</button>`).join('')}</div>
+    <div class="qnav"><button class="btn" id="qp" ${i === 0 ? 'disabled' : ''}>${u('qPrev')}</button>${i < N - 1 ? `<button class="btn ${pick != null ? 'primary' : ''}" id="qn">${pick != null ? u('qNext') : u('qSkip')}</button>` : ''}</div>
+    <div class="qfin">${q.confirm && nAns < N
+      ? `<p style="margin:0">${u('qLeft', { k: N - nAns })}</p><button class="btn" id="qGo">${u('qGoUnans')}</button><button class="btn gold" id="qRev">${u('qRevealAnyway')}</button>`
+      : `<button class="btn gold" id="qFin">${u('qFinish')}</button><span class="muted" style="text-align:center;font-size:13px">${u('qAnswered', { a: nAns, N })}</span>`}</div></div>`;
+  app.innerHTML = h;
+  const to = k => { S.quiz.i = k; S.quiz.confirm = false; save(); renderQuiz(); app.scrollTop = 0; };
+  app.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const v = +b.dataset.q; S.quiz.picks[i] = S.quiz.picks[i] === v ? null : v; S.quiz.confirm = false; save(); const y = app.scrollTop; renderQuiz(); app.scrollTop = y; });
+  app.querySelectorAll('[data-qi]').forEach(b => b.onclick = () => to(+b.dataset.qi));
+  const g = id => document.getElementById(id);
+  if (g('qp')) g('qp').onclick = () => to(i - 1);
+  if (g('qn')) g('qn').onclick = () => to(i + 1);
+  if (g('qFin')) g('qFin').onclick = () => { if (nAns < N) { S.quiz.confirm = true; save(); renderQuiz(); } else go({ quiz: { ...S.quiz, done: true, confirm: false } }); };
+  if (g('qRev')) g('qRev').onclick = () => go({ quiz: { ...S.quiz, done: true, confirm: false } });
+  if (g('qGo')) g('qGo').onclick = () => to(Qs.findIndex((_, k) => !has(k)));
 }
 
 // ---------- map ----------
 const WALL = [[31.77885,35.22555],[31.77935,35.22625],[31.78150,35.23045],[31.78245,35.23360],[31.78215,35.23690],[31.78083,35.23700],[31.77520,35.23660],[31.77560,35.23500],[31.77420,35.23370],[31.77286,35.22936],[31.77280,35.22690],[31.77600,35.22720],[31.77663,35.22754]];
 const MOUNT = [[31.78010,35.23430],[31.77980,35.23680],[31.77525,35.23650],[31.77570,35.23500]];
-const VIA = [[31.780321,35.233931],[31.780412,35.233764],[31.780303,35.233239],[31.780050,35.232300],[31.779914,35.232163],[31.779516,35.232428],[31.779355,35.231554],[31.779300,35.230849],[31.779218,35.230700],[31.779300,35.230849],[31.778900,35.230500],[31.778611,35.230372],[31.778300,35.229950]];
+const GEO = window.TOUR_GEO || { walls: [], legs: {}, opt: {}, wall: {} };
+const flatPts = a => { let t = ''; for (let k = 0; k < a.length; k += 2) t += a[k] + ',' + a[k + 1] + ' '; return t; };
 const GATES = [['New',[31.77935,35.22625]],['Damascus',[31.78150,35.23045]],['Herod',[31.78245,35.23360]],['Lions',[31.78083,35.23700]],['Dung',[31.77420,35.23370]],['Zion',[31.77286,35.22936]],['Jaffa',[31.77663,35.22754]]];
 const QUART = [[{he:'הרובע הנוצרי',en:'Christian Quarter',ru:'Христианский кв.'},[31.7786,35.2283]],[{he:'הרובע המוסלמי',en:'Muslim Quarter',ru:'Мусульманский кв.'},[31.7807,35.2318]],[{he:'הרובע היהודי',en:'Jewish Quarter',ru:'Еврейский кв.'},[31.7752,35.2322]],[{he:'הרובע הארמני',en:'Armenian Quarter',ru:'Армянский кв.'},[31.7748,35.2286]],[{he:'הר הבית',en:'Temple Mount',ru:'Храмовая гора'},[31.7770,35.2357]],[{he:'הר ציון',en:'Mount Zion',ru:'Гора Сион'},[31.7709,35.2290]]];
 let vb = null, sel = null, focusOn = null, mapEl = null, raf = 0;
+const fitList = () => { const l = route().map(x => x.ll), lg = (GEO.legs[S.route] || [])[0]; if (lg) l.push(unP(lg[0], lg[1])); return l; };
 const pts = a => a.map(p => P(p).map(v => v.toFixed(1)).join(',')).join(' ');
 function fitVB(list) {
   const r = mapEl.getBoundingClientRect(), W = Math.max(r.width, 1), H = Math.max(r.height, 1);
@@ -473,18 +521,18 @@ function scale() { const r = mapEl.getBoundingClientRect(); return vb.w / Math.m
 function renderMap() {
   app.innerHTML = `<div class="mapview"><div class="mapbox"><svg id="map" role="img" aria-label="${esc(L(UI.tabs.map))}"></svg>
     <div class="mapctl"><button id="zin" aria-label="+">+</button><button id="zout" aria-label="−">−</button><button id="zme" aria-label="center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
-    ${S.test ? `<div class="testflag">${u('testOn')}</div>` : ''}<div id="peek"></div></div>
+    <div class="mapnotes">${S.test ? `<div class="testflag">${u('testOn')}</div>` : ''}<div class="legend"><span><i></i>${u('lgRoute')}</span>${((GEO.opt || {})[S.route] || []).length ? `<span><i class="o"></i>${u('lgOpt')}</span>` : ''}${((GEO.wall || {})[S.route] || []).length ? `<span><i class="w"></i>${u('lgWall')}</span>` : ''}</div></div><div id="peek"></div></div>
     <div class="gpsbar"><div class="txt" id="gtxt"></div><button class="btn ${gpsState === 'off' ? 'primary' : ''}" id="gbtn">${gpsState === 'off' ? u('gpsOn') : u('gpsOff')}</button></div></div>`;
   mapEl = document.getElementById('map');
   const r = mapEl.getBoundingClientRect();
-  if (!vb) fitVB(route().map(s => s.ll));
+  if (!vb) fitVB(fitList());
   else { vb.h = vb.w * r.height / Math.max(r.width, 1); }
   if (focusOn) { const [x, y] = P(focusOn); vb.x = x - vb.w / 2; vb.y = y - vb.h / 2; if (vb.w > 700) { const f = 500 / vb.w; zoomBy(f, x, y); } focusOn = null; }
   bindMap(); drawMap(); gpsText(); peek();
   document.getElementById('gbtn').onclick = () => { if (S.test) { S.test = false; save(); pos = null; gpsState = 'off'; renderMap(); return; } gpsState === 'off' ? gpsStart() : gpsStop(); };
   document.getElementById('zin').onclick = () => { zoomBy(1 / 1.5); drawMap(); };
   document.getElementById('zout').onclick = () => { zoomBy(1.5); drawMap(); };
-  document.getElementById('zme').onclick = () => { if (pos) { const [x, y] = P([pos.lat, pos.lon]); vb.x = x - vb.w / 2; vb.y = y - vb.h / 2; } else fitVB(route().map(s => s.ll)); drawMap(); };
+  document.getElementById('zme').onclick = () => { if (pos) { const [x, y] = P([pos.lat, pos.lon]); vb.x = x - vb.w / 2; vb.y = y - vb.h / 2; } else fitVB(fitList()); drawMap(); };
 }
 function zoomBy(f, cx, cy) {
   if (cx == null) { cx = vb.x + vb.w / 2; cy = vb.y + vb.h / 2; }
@@ -498,14 +546,18 @@ function drawMap() {
   const css = getComputedStyle(document.documentElement);
   const C = n => css.getPropertyValue(n).trim();
   let g = `<rect x="${vb.x - 2000}" y="${vb.y - 2000}" width="${vb.w + 4000}" height="${vb.h + 4000}" fill="${C('--stone')}"/>`;
-  g += `<polygon points="${pts(WALL)}" fill="${C('--bg')}" stroke="${C('--mute')}" stroke-width="${7 * s}" stroke-linejoin="round" opacity=".95"/>`;
-  g += `<polygon points="${pts(MOUNT)}" fill="${C('--goldSoft')}" stroke="${C('--gold')}" stroke-width="${1.5 * s}"/>`;
+  g += `<polygon points="${GEO.outer ? flatPts(GEO.outer) : pts(WALL)}" fill="${C('--bg')}" opacity=".95"/>`;
+  GEO.walls.forEach(w => { g += `<polyline points="${flatPts(w)}" fill="none" stroke="${C('--mute')}" stroke-width="${6 * s}" stroke-opacity=".8" stroke-linecap="round" stroke-linejoin="round"/>`; });
+  g += `<polygon points="${GEO.mount ? flatPts(GEO.mount) : pts(MOUNT)}" fill="${C('--goldSoft')}" stroke="${C('--gold')}" stroke-width="${1.5 * s}" stroke-opacity=".6"/>`;
   const dome = P([31.77806, 35.23528]); g += `<circle cx="${dome[0]}" cy="${dome[1]}" r="${Math.max(9, 7 * s)}" fill="${C('--goldHi')}" stroke="${C('--gold')}" stroke-width="${1.5 * s}"/>`;
   const fs = 12 * s;
   QUART.forEach(([n, ll]) => { const [x, y] = P(ll); g += `<text x="${x}" y="${y}" font-size="${fs * 1.05}" text-anchor="middle" fill="${C('--mute')}" opacity=".75" font-family="Rubik,sans-serif" font-weight="500" direction="${dirAttr}" style="paint-order:stroke" stroke="${C('--bg')}" stroke-width="${3 * s}">${esc(L(n))}</text>`; });
   GATES.forEach(([n, ll]) => { const [x, y] = P(ll); g += `<rect x="${x - 4 * s}" y="${y - 4 * s}" width="${8 * s}" height="${8 * s}" fill="${C('--card')}" stroke="${C('--mute')}" stroke-width="${1.5 * s}" transform="rotate(45 ${x} ${y})"/>`; });
-  g += `<polyline points="${pts(VIA)}" fill="none" stroke="${C('--blue')}" stroke-width="${5 * s}" stroke-opacity=".28" stroke-linecap="round" stroke-linejoin="round"/>`;
-  g += `<polyline points="${pts(r.map(x => x.ll))}" fill="none" stroke="${C('--ink')}" stroke-width="${2 * s}" stroke-dasharray="${5 * s} ${5 * s}" stroke-opacity=".55" stroke-linejoin="round"/>`;
+  const legs = GEO.legs[S.route] || [], opt = new Set((GEO.opt || {})[S.route] || []), onWall = new Set((GEO.wall || {})[S.route] || []);
+  const order = legs.map((_, k) => k).sort((a, b) => (opt.has(b) ? 1 : 0) - (opt.has(a) ? 1 : 0));
+  order.forEach(k => { const pp = flatPts(legs[k]), o = opt.has(k), col = onWall.has(k) ? C('--gold') : C('--blue');
+    g += `<polyline points="${pp}" fill="none" stroke="${C('--bg')}" stroke-width="${(o ? 6 : 8.5) * s}" stroke-opacity="${o ? .7 : .9}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    g += `<polyline points="${pp}" fill="none" stroke="${col}" stroke-width="${(o ? 3.2 : 4.5) * s}" ${o ? `stroke-dasharray="${7 * s} ${6 * s}" stroke-opacity=".8"` : ''} stroke-linecap="round" stroke-linejoin="round"/>`; });
   const showLabels = s < 0.9;
   r.forEach((st, i) => {
     const [x, y] = P(st.ll), rr = (sel === st.id ? 17 : 13) * s, v = S.visited.includes(st.id);
@@ -594,6 +646,7 @@ async function prepOffline() {
 }
 document.querySelectorAll('.langs button').forEach(b => b.onclick = () => { const y = app.scrollTop; S.lang = b.dataset.lang; save(); render(); app.scrollTop = y; });
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go({ tab: b.dataset.tab, stop: null }));
+document.getElementById('fsBtn').onclick = () => { S.fs = ((S.fs | 0) + 1) % FS.length; save(); applyFs(); toast(u('fs') + ': ' + u('fs' + S.fs)); if (S.tab === 'map' && !S.stop && mapEl) { renderMap(); } };
 window.addEventListener('resize', () => { if (S.tab === 'map' && !S.stop && mapEl) { const r = mapEl.getBoundingClientRect(); vb.h = vb.w * r.height / Math.max(r.width, 1); drawMap(); } });
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => drawMap());
 if (S.test && S.tab === 'map') { /* test mode survives reload */ }
