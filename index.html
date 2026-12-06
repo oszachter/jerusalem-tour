@@ -79,7 +79,7 @@ h2.sec{font-size:22px;margin:22px 0 10px;line-height:1.15}
 <main id="app" aria-live="polite"></main>
 
 <style>
-.tabs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(env(safe-area-inset-bottom) + 4px)}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(env(safe-area-inset-bottom) + 4px)}
 .tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px 0;min-height:50px;color:var(--mute);border-radius:10px}
 .tabs button svg{width:24px;height:24px}
 .tabs button[aria-current=page]{color:var(--blue);font-weight:700}
@@ -88,7 +88,6 @@ h2.sec{font-size:22px;margin:22px 0 10px;line-height:1.15}
 <nav class="tabs" id="tabs">
   <button data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span></span></button>
   <button data-tab="route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="6" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/><path d="M10 6h10M10 12h10M10 18h10"/></svg><span></span></button>
-  <button data-tab="case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg><span></span></button>
   <button data-tab="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span></span></button>
 </nav>
 
@@ -232,7 +231,7 @@ const UI = {
   sub: {he:'חנוכה וחג המולד בירושלים',en:'Hanukkah & Christmas in Jerusalem',ru:'Ханука и Рождество в Иерусалиме'},
   tabs: {map:{he:'מפה',en:'Map',ru:'Карта'},route:{he:'מסלול',en:'Route',ru:'Маршрут'},case:{he:'תיק חקירה',en:'Case file',ru:'Расследование'},quiz:{he:'חידון',en:'Quiz',ru:'Викторина'}},
   rain:{he:'מסלול גשם',en:'Rain route',ru:'Маршрут в дождь'}, rainD:{he:'קודם בפנים · מסיימים בשער יפו',en:'Indoors first · ends at Jaffa Gate',ru:'Сначала крытое · финиш у Яффских ворот'},
-  dry:{he:'מסלול יבש',en:'Dry route',ru:'Сухой маршрут'}, dryD:{he:'הר ציון והחומות קודם',en:'Mount Zion & the walls first',ru:'Сначала Сион и стены'},
+  dry:{he:'מסלול יבש',en:'Dry route',ru:'Сухой маршрут'}, dryD:{he:'טיילת החומות והר ציון קודם',en:'Ramparts & Mount Zion first',ru:'Сначала стены и Сион'},
   stops:{he:'תחנות',en:'stops',ru:'остановок'}, atStops:{he:'בתחנות',en:'at the stops',ru:'на остановках'}, withBonus:{he:'עם הבונוסים',en:'with bonuses',ru:'с бонусами'}, walking:{he:'לא כולל הליכה',en:'walking not included',ru:'без учёта ходьбы'},
   bonus:{he:'בונוס',en:'Bonus',ru:'Бонус'}, food:{he:'אוכל',en:'Food',ru:'Еда'}, ticket:{he:'בתשלום',en:'Paid entry',ru:'Платно'}, min:{he:'דק׳',en:'min',ru:'мин'},
   m:{he:'מ׳',en:'m',ru:'м'}, km:{he:'ק״מ',en:'km',ru:'км'},
@@ -258,7 +257,7 @@ const UI = {
   reveal:{he:'מה אומרים ההיסטוריונים?',en:'What do historians say?',ru:'Что говорят историки?'}, voteFirst:{he:'קודם מצביעים…',en:'Vote first…',ru:'Сначала голосуйте…'},
   qOf:{he:'שאלה {n} מתוך {N}',en:'Question {n} of {N}',ru:'Вопрос {n} из {N}'}, qNext:{he:'לשאלה הבאה',en:'Next question',ru:'Следующий вопрос'}, qDone:{he:'לתוצאה',en:'See your score',ru:'К результату'},
   qScore:{he:'תשובות נכונות מתוך {N}',en:'correct out of {N}',ru:'верных из {N}'}, qAgain:{he:'עוד פעם',en:'Play again',ru:'Ещё раз'}, quizT:{he:'החידון הגדול',en:'The Big Quiz',ru:'Большая викторина'},
-  quizIntro:{he:'12 שאלות על כל מה שראינו היום. מי יודע הכי הרבה?',en:'12 questions about everything we saw today. Who knows the most?',ru:'12 вопросов обо всём, что мы видели сегодня. Кто знает больше всех?'},
+  quizIntro:{he:'{N} שאלות על כל מה שראינו היום. מי יודע הכי הרבה?',en:'{N} questions about everything we saw today. Who knows the most?',ru:'{N} вопросов обо всём, что мы видели сегодня. Кто знает больше всех?'},
   hanDay:{he:'חנוכה, יום {n}',en:'Hanukkah, day {n}',ru:'Ханука, день {n}'}, hanEve:{he:'הערב נר ראשון של חנוכה',en:'Tonight: the first Hanukkah candle',ru:'Сегодня вечером — первая свеча Хануки'},
   candles:{he:'הערב: {c} נרות',en:'tonight {c} candles',ru:'вечером {c}'}, lastDay:{he:'יום אחרון – זאת חנוכה',en:'last day — Zot Hanukkah',ru:'последний день'},
   toXmas:{he:'עוד {d} ימים לחג המולד',en:'{d} days to Christmas',ru:'до Рождества {d}'}, xmasDay:{he:'חג מולד שמח!',en:'Merry Christmas!',ru:'С Рождеством!'}
@@ -275,6 +274,8 @@ const u = (k, vars) => { let s = L(UI[k]); if (vars) for (const v in vars) s = s
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const byId = Object.fromEntries(D.stops.map(s => [s.id, s]));
 const route = () => D.routes[S.route].map(id => byId[id]);
+const kindOf = s => s.kind === 'food' ? 'food' : (s.bonusIn && s.bonusIn[S.route]) ? 'bonus' : s.kind;
+if (!['map', 'route', 'quiz'].includes(S.tab)) S.tab = 'map';
 const app = document.getElementById('app');
 
 // ---------- geo ----------
@@ -334,14 +335,14 @@ function go(patch) { Object.assign(S, patch); save(); render(); app.scrollTop = 
 // ---- route list
 function badges(s) {
   let h = `<span class="pill">${s.min} ${u('min')}</span>`;
-  if (s.kind === 'bonus') h += `<span class="pill bonus">${u('bonus')}</span>`;
-  if (s.kind === 'food') h += `<span class="pill food">${u('food')}</span>`;
+  if (kindOf(s) === 'bonus') h += `<span class="pill bonus">${u('bonus')}</span>`;
+  if (kindOf(s) === 'food') h += `<span class="pill food">${u('food')}</span>`;
   if (s.ticket) h += `<span class="pill ticket">${u('ticket')}</span>`;
   return h;
 }
 function renderRoute() {
   const r = route();
-  const core = r.filter(s => s.kind !== 'bonus').reduce((a, s) => a + s.min, 0), all = r.reduce((a, s) => a + s.min, 0);
+  const core = r.filter(s => kindOf(s) !== 'bonus').reduce((a, s) => a + s.min, 0), all = r.reduce((a, s) => a + s.min, 0);
   const hrs = m => (m / 60).toFixed(1).replace('.0', '') + (S.lang === 'he' ? ' שעות' : S.lang === 'ru' ? ' ч' : ' h');
   app.innerHTML = `<div class="wrap">
     <div class="seg" role="group">
@@ -351,7 +352,7 @@ function renderRoute() {
     <p class="sum">${r.length} ${u('stops')} · ~${hrs(core)} ${u('atStops')} · ~${hrs(all)} ${u('withBonus')} (${u('walking')})</p>
     <ol class="stoplist">${r.map((s, i) => {
       const d = pos ? ' · ' + fmtD(dist([pos.lat, pos.lon], s.ll)) : '';
-      return `<li><button data-open="${s.id}"><span class="num ${s.kind === 'bonus' ? 'bonus' : s.kind === 'food' ? 'food' : ''} ${S.visited.includes(s.id) ? 'done' : ''}">${i + 1}</span>
+      return `<li><button data-open="${s.id}"><span class="num ${kindOf(s) === 'bonus' ? 'bonus' : kindOf(s) === 'food' ? 'food' : ''} ${S.visited.includes(s.id) ? 'done' : ''}">${i + 1}</span>
       <span class="body"><b>${esc(L(s.title))}</b><span class="pl">${esc(L(s.place))}${d}</span><span class="meta">${badges(s)}</span></span></button></li>`; }).join('')}</ol>
     <div class="card tips"><h2 class="sec" style="margin-top:6px">${u('tipsT')}</h2><ul>${D.tips.map(t => `<li>${esc(L(t))}</li>`).join('')}</ul></div>
     <div class="tools">
@@ -440,7 +441,7 @@ function renderQuiz() {
     return;
   }
   const Q = Qs[q.i], pick = q.picks[q.i];
-  let h = `<div class="wrap quiz"><h1>${u('quizT')}</h1>${q.i === 0 && pick == null ? `<p class="muted">${u('quizIntro')}</p>` : ''}
+  let h = `<div class="wrap quiz"><h1>${u('quizT')}</h1>${q.i === 0 && pick == null ? `<p class="muted">${u('quizIntro', { N })}</p>` : ''}
     <div class="muted" style="font-size:13px">${u('qOf', { n: q.i + 1, N })}</div><div class="bar"><i style="width:${(q.i / N) * 100}%"></i></div>
     <div class="qq">${esc(L(Q.q))}</div><div class="qopts">${Q.opts.map((o, oi) => {
       let c = ''; if (pick != null) { if (oi === Q.a) c = 'right'; else if (oi === pick) c = 'wrong'; }
@@ -508,11 +509,12 @@ function drawMap() {
   const showLabels = s < 0.9;
   r.forEach((st, i) => {
     const [x, y] = P(st.ll), rr = (sel === st.id ? 17 : 13) * s, v = S.visited.includes(st.id);
-    const fill = st.kind === 'bonus' ? C('--card') : st.kind === 'food' ? C('--gold') : C('--blue');
-    const tc = st.kind === 'bonus' ? C('--blue') : st.kind === 'food' ? '#fff' : C('--blueInk');
+    const kd = kindOf(st);
+    const fill = kd === 'bonus' ? C('--card') : kd === 'food' ? C('--gold') : C('--blue');
+    const tc = kd === 'bonus' ? C('--blue') : kd === 'food' ? '#fff' : C('--blueInk');
     g += `<g data-id="${st.id}" style="cursor:pointer" opacity="${v && sel !== st.id ? .62 : 1}">`;
     if (sel === st.id) g += `<circle cx="${x}" cy="${y}" r="${rr + 6 * s}" fill="${C('--goldHi')}" fill-opacity=".45"/>`;
-    g += `<circle cx="${x}" cy="${y}" r="${rr}" fill="${fill}" stroke="${st.kind === 'bonus' ? C('--blue') : '#fff'}" stroke-width="${2.5 * s}"/><text x="${x}" y="${y + 4.5 * s}" font-size="${13 * s}" text-anchor="middle" fill="${tc}" font-family="Rubik,sans-serif" font-weight="700">${i + 1}</text>`;
+    g += `<circle cx="${x}" cy="${y}" r="${rr}" fill="${fill}" stroke="${kd === 'bonus' ? C('--blue') : '#fff'}" stroke-width="${2.5 * s}"/><text x="${x}" y="${y + 4.5 * s}" font-size="${13 * s}" text-anchor="middle" fill="${tc}" font-family="Rubik,sans-serif" font-weight="700">${i + 1}</text>`;
     if (showLabels || sel === st.id) g += `<text x="${x}" y="${y + rr + 14 * s}" font-size="${12.5 * s}" text-anchor="middle" fill="${C('--ink')}" font-family="Rubik,sans-serif" font-weight="500" direction="${dirAttr}" style="paint-order:stroke" stroke="${C('--bg')}" stroke-width="${4 * s}">${esc(L(st.title).length > 34 ? L(st.title).slice(0, 32) + '…' : L(st.title))}</text>`;
     g += `</g>`;
   });

@@ -5,7 +5,7 @@ Via Dolorosa, the Holy Sepulchre, the Jewish Quarter, Mount Zion, the Armenian Q
 
 - Illustrated map with live location ("you are here") and arrival alerts
 - Two route orders (rain / dry), story chapters, things to look for, quotes from the sources
-- A detective "case file" and a quiz
+- A quiz at the end
 - Works offline after the first visit ("Download for offline use" on the Route tab)
 
 Photos are hot-linked from Wikimedia Commons; each photo shows its author and licence.
