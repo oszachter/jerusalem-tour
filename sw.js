@@ -1,5 +1,5 @@
 // Offline support: app files network-first (so updates arrive), photos and fonts cache-first.
-const APP = 'oldcity-app-v8';
+const APP = 'oldcity-app-v9';
 const EXT = 'oldcity-ext';
 const SHELL = ['./', './index.html', './data.js', './geo.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
