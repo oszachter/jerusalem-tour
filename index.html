@@ -84,7 +84,7 @@ h2.sec{font-size:22px;margin:22px 0 10px;line-height:1.15}
 <main id="app" aria-live="polite"></main>
 
 <style>
-.tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(env(safe-area-inset-bottom) + 4px)}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(env(safe-area-inset-bottom) + 4px)}
 .tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px 0;min-height:50px;color:var(--mute);border-radius:10px}
 .tabs button svg{width:24px;height:24px}
 .tabs button[aria-current=page]{color:var(--blue);font-weight:700}
@@ -94,6 +94,7 @@ h2.sec{font-size:22px;margin:22px 0 10px;line-height:1.15}
   <button data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span></span></button>
   <button data-tab="route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="6" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/><path d="M10 6h10M10 12h10M10 18h10"/></svg><span></span></button>
   <button data-tab="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span></span></button>
+  <button data-tab="album"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M8.5 6l1.4-2.2h4.2L15.5 6"/><circle cx="12" cy="13" r="3.6"/></svg><span></span></button>
 </nav>
 
 <style>
@@ -164,8 +165,25 @@ h2.sec{font-size:22px;margin:22px 0 10px;line-height:1.15}
 .story p{margin:12px 0;font-size:17px;line-height:1.7}
 .look{padding:6px 14px 10px;margin-top:18px}
 .look h3,.quotes h3,.game h3,.pano h3{font-size:19px;margin:10px 0 4px}
-.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
-.check:first-of-type{border-top:0}
+.checkrow{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line)}
+.checkrow:first-of-type{border-top:0}
+.check{flex:1;display:flex;gap:10px;align-items:flex-start;padding:9px 0;cursor:pointer}
+.cam{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px dashed var(--line);background:var(--bg);color:var(--blue);display:grid;place-items:center;padding:0;overflow:hidden}
+.cam svg{width:22px;height:22px}
+.cam.has{border:2px solid var(--gold)}
+.cam img{width:100%;height:100%;object-fit:cover}
+.viewer{position:fixed;inset:0;z-index:50;background:rgba(10,14,30,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.viewer img{max-width:100%;max-height:68vh;border-radius:12px}
+.viewer p{color:#fff;text-align:center;margin:0;max-width:30em}
+.viewer .row{display:flex;gap:10px}
+.album .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.album figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.album figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--line)}
+.album figcaption{padding:7px 9px;font-size:12.5px;line-height:1.35}
+.album figcaption small{display:block;color:var(--mute);font-size:11px;margin-top:2px}
+.album .namein{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin:6px 0 10px}
+.album .acts{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.album .acts a.btn{text-align:center;text-decoration:none}
 .check input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--blue)}
 .check.on span{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--gold)}
 blockquote{margin:12px 0;padding:14px 16px;border-inline-start:4px solid var(--gold);background:var(--goldSoft);border-radius:0 12px 12px 0}
@@ -272,10 +290,20 @@ const D = window.TOUR;
 const UI = {
   title: {he:'אורות בעיר העתיקה',en:'Lights of the Old City',ru:'Огни Старого города'},
   sub: {he:'חנוכה וחג המולד בירושלים',en:'Hanukkah & Christmas in Jerusalem',ru:'Ханука и Рождество в Иерусалиме'},
-  tabs: {map:{he:'מפה',en:'Map',ru:'Карта'},route:{he:'מסלול',en:'Route',ru:'Маршрут'},case:{he:'תיק חקירה',en:'Case file',ru:'Расследование'},quiz:{he:'חידון',en:'Quiz',ru:'Викторина'}},
+  tabs: {map:{he:'מפה',en:'Map',ru:'Карта'},route:{he:'מסלול',en:'Route',ru:'Маршрут'},case:{he:'תיק חקירה',en:'Case file',ru:'Расследование'},quiz:{he:'חידון',en:'Quiz',ru:'Викторина'},album:{he:'אלבום',en:'Album',ru:'Альбом'}},
   day:{he:'8.12 · בוקר',en:'8 Dec · Day',ru:'8.12 · День'}, dayD:{he:'חג המולד והשבוע האחרון של ישו',en:'Christmas and the last week of Jesus',ru:'Рождество и последняя неделя Иисуса'},
   eve:{he:'8.12 · ערב',en:'8 Dec · Evening',ru:'8.12 · Вечер'}, eveD:{he:'חנוכיות, ושוב חג המולד בשער החדש',en:'Hanukkiot, and Christmas again at the New Gate',ru:'Ханукии и снова Рождество у Новых ворот'},
   endDay:{he:'להמשך בערב: חנוכה וחג המולד',en:'On to the evening: Hanukkah & Christmas',ru:'Дальше вечером: Ханука и Рождество'},
+  photoAdd:{he:'צלמי',en:'Take a photo',ru:'Сфотографировать'}, photoSaved:{he:'נשמר באלבום 📷',en:'Saved to the album 📷',ru:'Сохранено в альбом 📷'},
+  photoRetake:{he:'צילום חדש',en:'Retake',ru:'Переснять'}, photoDel:{he:'מחיקה',en:'Delete',ru:'Удалить'}, photoClose:{he:'סגירה',en:'Close',ru:'Закрыть'},
+  albumT:{he:'האלבום שלי',en:'My album',ru:'Мой альбом'}, albumEmpty:{he:'בכל תחנה, ליד "מה לחפש", יש כפתור 📷. כשמוצאים משהו – מצלמים, והתמונה מופיעה כאן עם הכיתוב שלה. בסוף אפשר ליצור מכל התמונות אלבום.',en:'At every stop, next to "Look for", there’s a 📷 button. When you find something, take a photo and it appears here with its caption. At the end you can turn all the photos into an album.',ru:'На каждой остановке рядом с «Что искать» есть кнопка 📷. Нашли — сфотографируйте, и снимок появится здесь с подписью. В конце из всех фото можно сделать альбом.'},
+  albumName:{he:'שם (לעמוד השער)',en:'Name (for the cover)',ru:'Имя (для обложки)'}, albumOf:{he:'האלבום של {name}',en:'{name}’s album',ru:'Альбом: {name}'},
+  albumMake:{he:'יצירת אלבום (PDF)',en:'Create album (PDF)',ru:'Создать альбом (PDF)'}, albumBusy:{he:'מכין עמוד {n} מתוך {N}…',en:'Making page {n} of {N}…',ru:'Страница {n} из {N}…'},
+  albumOpen:{he:'פתיחת האלבום',en:'Open the album',ru:'Открыть альбом'}, albumShare:{he:'שיתוף / שמירה',en:'Share / save',ru:'Поделиться / сохранить'},
+  albumCount:{he:'{n} תמונות',en:'{n} photos',ru:'Фото: {n}'}, albumNote:{he:'התמונות נשמרות רק בטלפון הזה ולא עולות לשום מקום.',en:'Photos are stored only on this phone and are never uploaded.',ru:'Фото хранятся только на этом телефоне и никуда не загружаются.'},
+  albumClear:{he:'מחיקת כל התמונות',en:'Delete all photos',ru:'Удалить все фото'}, albumClearQ:{he:'למחוק את כל התמונות מהאלבום?',en:'Delete all photos from the album?',ru:'Удалить все фото из альбома?'},
+  albumErr:{he:'לא הצלחתי ליצור את האלבום. נסו שוב כשיש חיבור לאינטרנט.',en:'Couldn’t create the album. Try again with an internet connection.',ru:'Не удалось создать альбом. Попробуйте снова при подключении к интернету.'},
+  albumSub:{he:'ירושלים · חנוכה וחג המולד · 8 בדצמבר 2026',en:'Jerusalem · Hanukkah & Christmas · 8 December 2026',ru:'Иерусалим · Ханука и Рождество · 8 декабря 2026'}, toAlbum:{he:'לאלבום שלי 📷',en:'To my album 📷',ru:'К моему альбому 📷'},
   tabSite:{he:'המקום',en:'The place',ru:'Место'}, tabStory:{he:'הסיפור',en:'The story',ru:'История'}, tabSrc:{he:'מהמקורות',en:'From the sources',ru:'Из источников'},
   askT:{he:'שאלה למחשבה',en:'Something to think about',ru:'Вопрос на подумать'}, linksT:{he:'קישורים ומקורות נוספים',en:'Links & further sources',ru:'Ссылки и источники'}, srcNote:{he:'פסוקי הברית החדשה בעברית: תרגום פרנץ דליטש. התנ״ך: נוסח המסורה. לחצו על המקור כדי לקרוא את כל הפרק.',en:'New Testament: King James Version. Tap a reference to read the whole chapter.',ru:'Новый Завет и Ветхий Завет: Синодальный перевод. Нажмите на ссылку, чтобы прочитать всю главу.'},
   lgRoute:{he:'המסלול',en:'Route',ru:'Маршрут'}, lgOpt:{he:'בונוס (אפשר לדלג)',en:'Bonus (optional)',ru:'Бонус (по желанию)'}, lgWall:{he:'על החומה',en:'On the wall',ru:'По стене'},
@@ -335,7 +363,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const byId = Object.fromEntries(D.stops.map(s => [s.id, s]));
 const route = () => D.routes[S.route].map(id => byId[id]);
 const kindOf = s => s.kind === 'food' ? 'food' : (s.bonusIn && s.bonusIn[S.route]) ? 'bonus' : s.kind;
-if (!['map', 'route', 'quiz'].includes(S.tab)) S.tab = 'map';
+if (!['map', 'route', 'quiz', 'album'].includes(S.tab)) S.tab = 'map';
+if (!S.photos) S.photos = {};
 if (S.stop && !byId[S.stop]) S.stop = null;
 const app = document.getElementById('app');
 
@@ -389,6 +418,7 @@ function render() {
   if (S.stop) return renderStop(byId[S.stop]);
   if (S.tab === 'route') return renderRoute();
   if (S.tab === 'quiz') return renderQuiz();
+  if (S.tab === 'album') return renderAlbum();
   return renderMap();
 }
 function go(patch) { Object.assign(S, patch); save(); render(); app.scrollTop = 0; }
@@ -443,7 +473,7 @@ function fig(k) {
 function renderStop(s) {
   const r = route(); let i = r.findIndex(x => x.id === s.id);
   const N = r.length; const prev = i > 0 ? r[i - 1] : null, next = i >= 0 && i < N - 1 ? r[i + 1] : null;
-  const ck = (key, label) => { const on = !!S.checks[key]; return `<label class="check ${on ? 'on' : ''}"><input type="checkbox" data-ck="${key}" ${on ? 'checked' : ''}><span>${esc(label)}</span></label>`; };
+  const ck = (key, label) => { const on = !!S.checks[key], ph = S.photos[key]; return `<div class="checkrow"><label class="check ${on ? 'on' : ''}"><input type="checkbox" data-ck="${key}" ${on ? 'checked' : ''}><span>${esc(label)}</span></label><button class="cam ${ph ? 'has' : ''}" data-cam="${key}" aria-label="${u('photoAdd')}">${ph ? `<img data-thumb="${key}" alt="">` : CAM}</button></div>`; };
   let h = `<div class="stopbar"><button class="btn" id="bk">${S.lang === 'he' ? '→' : '←'} ${u('back')}</button><span class="ch">${i >= 0 ? u('chapter', { n: i + 1, N }) : ''}</span><button class="btn" id="mp">${u('onMap')}</button></div>
   <article class="wrap stop">`;
   if (s.img && s.img.length) h += `<div class="gal">${s.img.map(fig).join('')}</div>`;
@@ -477,6 +507,7 @@ function renderStop(s) {
   document.getElementById('mp').onclick = () => { sel = s.id; focusOn = s.ll; go({ stop: null, tab: 'map' }); };
   app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openStop(b.dataset.open));
   app.querySelectorAll('[data-tabgo]').forEach(b => b.onclick = () => go({ stop: null, tab: b.dataset.tabgo }));
+  bindCams(() => renderStop(s));
   app.querySelectorAll('[data-stab]').forEach(b => b.onclick = () => { S.stopTab = b.dataset.stab; save(); renderStop(s); app.scrollTop = 0; });
   app.querySelectorAll('[data-nextroute]').forEach(b => b.onclick = () => { vb = null; sel = null; go({ stop: null, tab: 'route', route: b.dataset.nextroute, routeOn: ymd(new Date()) }); });
   app.querySelectorAll('[data-ck]').forEach(c => c.onchange = () => { S.checks[c.dataset.ck] = c.checked; save(); c.closest('.check').classList.toggle('on', c.checked); });
@@ -497,8 +528,9 @@ function renderQuiz() {
         <p class="qt">${esc(L(Q.q))}</p>
         ${ok ? '' : p == null ? `<p class="ex"><i>${u('qNone')}</i></p>` : `<p class="yours"><b>${u('qYour')}:</b> ${esc(L(Q.opts[p]))}</p>`}
         <p class="right"><b>${u('qCorrect')}:</b> ${esc(L(Q.opts[Q.a]))}</p><p class="ex">${esc(L(Q.ex))}</p></li>`; }).join('')}</ol>
-      <button class="btn primary" id="again">${u('qAgain')}</button></div>`;
+      <button class="btn primary" id="again">${u('qAgain')}</button> <button class="btn gold" data-tabgo2="album" style="margin-top:8px">${u('toAlbum')}</button></div>`;
     document.getElementById('again').onclick = () => go({ quiz: { i: 0, picks: [], done: false } });
+    app.querySelectorAll('[data-tabgo2]').forEach(b => b.onclick = () => go({ tab: b.dataset.tabgo2, stop: null }));
     return;
   }
   const i = Math.min(Math.max(q.i | 0, 0), N - 1), Q = Qs[i], pick = q.picks[i];
@@ -520,6 +552,147 @@ function renderQuiz() {
   if (g('qFin')) g('qFin').onclick = () => { if (nAns < N) { S.quiz.confirm = true; save(); renderQuiz(); } else go({ quiz: { ...S.quiz, done: true, confirm: false } }); };
   if (g('qRev')) g('qRev').onclick = () => go({ quiz: { ...S.quiz, done: true, confirm: false } });
   if (g('qGo')) g('qGo').onclick = () => to(Qs.findIndex((_, k) => !has(k)));
+}
+
+
+// ---------- photo album (photos stay on the device, in IndexedDB) ----------
+const CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M8.5 6l1.4-2.2h4.2L15.5 6"/><circle cx="12" cy="13" r="3.6"/></svg>';
+const PDB = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('oldcity-album', 1); r.onupgradeneeded = () => r.result.createObjectStore('photos'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const req = (mode, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction('photos', mode); const q = fn(t.objectStore('photos')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }));
+  return { put: (k, v) => req('readwrite', st => st.put(v, k)), get: k => req('readonly', st => st.get(k)), del: k => req('readwrite', st => st.delete(k)), clear: () => req('readwrite', st => st.clear()) };
+})();
+const thumbURL = new Map();
+async function photoURL(key) {
+  if (thumbURL.has(key)) return thumbURL.get(key);
+  const v = await PDB.get(key).catch(() => null);
+  if (!v || !v.blob) { delete S.photos[key]; save(); return null; }
+  const url = URL.createObjectURL(v.blob); thumbURL.set(key, url); return url;
+}
+function hydrateThumbs() { app.querySelectorAll('img[data-thumb]').forEach(async im => { const url = await photoURL(im.dataset.thumb); if (url) im.src = url; }); }
+function shrink(file, max = 1600) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)); const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/jpeg', 0.85); };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); }; im.src = url;
+  });
+}
+let camKey = null, camAfter = null;
+const camIn = document.createElement('input'); camIn.type = 'file'; camIn.accept = 'image/*'; camIn.hidden = true; document.body.appendChild(camIn);
+camIn.onchange = async () => {
+  const f = camIn.files && camIn.files[0]; camIn.value = ''; if (!f || !camKey) return;
+  try { const blob = await shrink(f); await PDB.put(camKey, { blob, ts: Date.now() });
+    if (thumbURL.has(camKey)) { URL.revokeObjectURL(thumbURL.get(camKey)); thumbURL.delete(camKey); }
+    S.photos[camKey] = Date.now(); S.checks[camKey] = true; save(); toast(u('photoSaved'));
+    const y = app.scrollTop; if (camAfter) camAfter(); app.scrollTop = y;
+  } catch (e) { toast('⚠ ' + e.message); }
+};
+function pickPhoto(key, after) { camKey = key; camAfter = after; camIn.click(); }
+function captionOf(key) {
+  if (key.startsWith('pano:')) { const p = D.panorama[+key.slice(5)]; return { cap: p ? L(p) : '', stop: byId.hospice }; }
+  const [id, li] = key.split(':'); const s = byId[id]; return { cap: s && s.look && s.look[+li] ? L(s.look[+li]) : '', stop: s };
+}
+async function viewPhoto(key, after) {
+  const url = await photoURL(key); if (!url) return after && after();
+  const { cap, stop } = captionOf(key);
+  const v = document.createElement('div'); v.className = 'viewer';
+  v.innerHTML = `<img src="${url}" alt=""><p><b>${esc(cap)}</b><br><small>${stop ? esc(L(stop.title)) : ''}</small></p><div class="row"><button class="btn" data-a="retake">${u('photoRetake')}</button><button class="btn" data-a="del">${u('photoDel')}</button><button class="btn primary" data-a="close">${u('photoClose')}</button></div>`;
+  document.body.appendChild(v);
+  v.onclick = async e => { const a = e.target.dataset && e.target.dataset.a; if (!a && e.target !== v) return;
+    v.remove();
+    if (a === 'retake') pickPhoto(key, after);
+    else if (a === 'del') { await PDB.del(key).catch(() => {}); if (thumbURL.has(key)) { URL.revokeObjectURL(thumbURL.get(key)); thumbURL.delete(key); } delete S.photos[key]; save(); const y = app.scrollTop; after && after(); app.scrollTop = y; }
+  };
+}
+function bindCams(after) {
+  app.querySelectorAll('[data-cam]').forEach(b => b.onclick = e => { e.preventDefault(); const k = b.dataset.cam; if (S.photos[k]) viewPhoto(k, after); else pickPhoto(k, after); });
+  hydrateThumbs();
+}
+function albumItems() {
+  const out = [];
+  for (const r of ['day', 'eve']) for (const id of D.routes[r]) {
+    const s = byId[id];
+    if (s.panorama) D.panorama.forEach((_, pi) => { const k = 'pano:' + pi; if (S.photos[k]) out.push(k); });
+    (s.look || []).forEach((_, li) => { const k = id + ':' + li; if (S.photos[k]) out.push(k); });
+  }
+  return out;
+}
+let albumPDF = null;
+function renderAlbum() {
+  const items = albumItems();
+  let h = `<div class="wrap album"><h1>${u('albumT')}</h1>`;
+  if (!items.length) h += `<p class="muted">${u('albumEmpty')}</p>`;
+  else {
+    h += `<label class="muted" style="font-size:13px">${u('albumName')}</label><input class="namein" id="albName" value="${esc(S.albumName || '')}" autocomplete="off">
+      <div class="muted" style="font-size:13px">${u('albumCount', { n: items.length })}</div>
+      <div class="grid">${items.map(k => { const { cap, stop } = captionOf(k); return `<figure data-cam="${k}"><img data-thumb="${k}" alt=""><figcaption>${esc(cap)}<small>${stop ? esc(L(stop.title)) : ''}</small></figcaption></figure>`; }).join('')}</div>
+      <div class="acts"><button class="btn gold" id="albMake">${u('albumMake')}</button><div id="albOut"></div><button class="btn" id="albClear">${u('albumClear')}</button></div>`;
+  }
+  h += `<p class="muted" style="font-size:12.5px">${u('albumNote')}</p></div>`;
+  app.innerHTML = h;
+  bindCams(renderAlbum);
+  const nm = document.getElementById('albName'); if (nm) nm.oninput = () => { S.albumName = nm.value; save(); };
+  const mk = document.getElementById('albMake'); if (mk) mk.onclick = () => makeAlbum(items, mk);
+  const cl = document.getElementById('albClear'); if (cl) cl.onclick = async () => { if (!confirm(u('albumClearQ'))) return; await PDB.clear().catch(() => {}); thumbURL.forEach(x => URL.revokeObjectURL(x)); thumbURL.clear(); S.photos = {}; save(); renderAlbum(); };
+}
+const JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+function loadJsPDF() { return window.jspdf ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = JSPDF; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }
+function wrapLines(ctx, text, maxW) {
+  const words = String(text).split(/\s+/), lines = []; let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line); return lines;
+}
+async function makeAlbum(items, btn) {
+  const W = 1240, H = 1754, rtl = S.lang === 'he';
+  const out = document.getElementById('albOut'); out.innerHTML = ''; btn.disabled = true;
+  try {
+    await loadJsPDF();
+    try { await Promise.all([document.fonts.load('700 60px "Frank Ruhl Libre"', 'אבגabc'), document.fonts.load('400 40px Rubik', 'אבגabc'), document.fonts.load('700 40px Rubik', 'אבגabc')]); } catch (e) {}
+    const { jsPDF } = window.jspdf; const pdf = new jsPDF({ orientation: 'p', unit: 'pt', format: [595.28, 841.89] });
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+    const BLUE = '#1d4596', GOLD = '#c9922e', BG = '#f6efe2', INK = '#2a2116', MUTE = '#7a6c58';
+    const loadImg = url => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; });
+    const text = (t, x, y, font, color, align = 'center') => { g.font = font; g.fillStyle = color; g.textAlign = align; try { g.direction = rtl ? 'rtl' : 'ltr'; } catch (e) {} g.fillText(t, x, y); };
+    const fit = (im, x, y, w, h, cover) => { const k = cover ? Math.max(w / im.naturalWidth, h / im.naturalHeight) : Math.min(w / im.naturalWidth, h / im.naturalHeight); const dw = im.naturalWidth * k, dh = im.naturalHeight * k;
+      g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); g.restore(); return [x + (w - dw) / 2, y + (h - dh) / 2, dw, dh]; };
+    const N = items.length + 1; let n = 0;
+    const page = () => { pdf.addImage(c.toDataURL('image/jpeg', 0.82), 'JPEG', 0, 0, 595.28, 841.89, undefined, 'FAST'); };
+    // cover
+    n++; btn.textContent = u('albumBusy', { n, N });
+    g.fillStyle = BLUE; g.fillRect(0, 0, W, H);
+    const imgs = []; for (const k of items.slice(0, 4)) { const url = await photoURL(k); if (url) imgs.push(await loadImg(url)); }
+    const cw = 500, ch = 500, gx = (W - cw * 2 - 30) / 2, gy = 560;
+    imgs.forEach((im, i) => { const x = gx + (i % 2) * (cw + 30), y = gy + Math.floor(i / 2) * (ch + 30); g.fillStyle = '#fff'; g.fillRect(x - 10, y - 10, cw + 20, ch + 20); fit(im, x, y, cw, ch, true); });
+    text(u('title'), W / 2, 230, '700 96px "Frank Ruhl Libre", serif', '#fff');
+    text(u('albumOf', { name: (S.albumName || '').trim() || '…' }), W / 2, 340, '700 58px Rubik, sans-serif', '#f3cf7a');
+    text(u('albumSub'), W / 2, 430, '400 38px Rubik, sans-serif', '#dfe6f7');
+    page();
+    for (const k of items) {
+      n++; btn.textContent = u('albumBusy', { n, N }); await new Promise(r => setTimeout(r, 0));
+      const { cap, stop } = captionOf(k);
+      g.fillStyle = BG; g.fillRect(0, 0, W, H);
+      g.fillStyle = BLUE; g.fillRect(0, 0, W, 190);
+      if (stop && stop.when) text(L(stop.when), W / 2, 72, '700 34px Rubik, sans-serif', '#f3cf7a');
+      g.font = '700 54px "Frank Ruhl Libre", serif'; const tl = wrapLines(g, stop ? L(stop.title) : '', W - 140).slice(0, 1);
+      text(tl[0] || '', W / 2, 150, '700 54px "Frank Ruhl Libre", serif', '#fff');
+      const url = await photoURL(k); let capY = 1490;
+      if (url) { const im = await loadImg(url); const box = [80, 250, W - 160, 1150]; const k2 = Math.min(box[2] / im.naturalWidth, box[3] / im.naturalHeight); const dw = im.naturalWidth * k2, dh = im.naturalHeight * k2; const x = (W - dw) / 2, y = box[1] + (box[3] - dh) / 2;
+        g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(x + 8, y + 12, dw + 24, dh + 24); g.fillStyle = '#fff'; g.fillRect(x - 12, y - 12, dw + 24, dh + 24); g.drawImage(im, x, y, dw, dh); capY = Math.min(1490, y + dh + 110); }
+      g.font = '500 46px Rubik, sans-serif'; const lines = wrapLines(g, cap, W - 200).slice(0, 4);
+      lines.forEach((ln, li) => text(ln, W / 2, capY + li * 62, '500 46px Rubik, sans-serif', INK));
+      text(u('title') + ' · 8.12.2026', W / 2, H - 50, '400 28px Rubik, sans-serif', MUTE);
+      pdf.addPage([595.28, 841.89]); page();
+    }
+    const blob = pdf.output('blob'); const name = 'album-jerusalem.pdf';
+    if (albumPDF) URL.revokeObjectURL(albumPDF); albumPDF = URL.createObjectURL(blob);
+    const file = new File([blob], name, { type: 'application/pdf' });
+    out.innerHTML = `<a class="btn primary" href="${albumPDF}" target="_blank" rel="noopener" download="${name}">${u('albumOpen')}</a>` + (navigator.canShare && navigator.canShare({ files: [file] }) ? `<button class="btn" id="albShare" style="margin-top:8px;width:100%">${u('albumShare')}</button>` : '');
+    const sh = document.getElementById('albShare'); if (sh) sh.onclick = () => navigator.share({ files: [file], title: u('albumT') }).catch(() => {});
+  } catch (e) { out.innerHTML = `<p class="muted">${u('albumErr')}</p>`; }
+  btn.disabled = false; btn.textContent = u('albumMake');
 }
 
 // ---------- map ----------
@@ -663,7 +836,7 @@ function arrive(s) {
 // ---------- misc ----------
 function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2600); }
 async function prepOffline() {
-  const b = document.getElementById('offBtn'); const urls = Object.values(D.IMG).map(i => i.u); let n = 0;
+  const b = document.getElementById('offBtn'); const urls = Object.values(D.IMG).map(i => i.u).concat([JSPDF]); let n = 0;
   await Promise.all(urls.map(x => fetch(x, { mode: 'no-cors' }).catch(() => {}).then(() => { n++; if (b) b.textContent = u('offlineBusy', { n, N: urls.length }); })));
   if (b) b.textContent = u('offlineDone'); toast(u('offlineDone'));
 }
