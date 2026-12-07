@@ -176,6 +176,10 @@ h2.sec{font-size:22px;margin:22px 0 10px;line-height:1.15}
 .viewer img{max-width:100%;max-height:68vh;border-radius:12px}
 .viewer p{color:#fff;text-align:center;margin:0;max-width:30em}
 .viewer .row{display:flex;gap:10px}
+.vd .rn{display:inline-block;min-width:2.2em;padding:1px 6px;margin-inline-end:4px;border-radius:7px;background:var(--blue);color:var(--blueInk);font:700 12px/1.5 Rubik,sans-serif;text-align:center}
+.vd small{display:block;color:var(--mute);font-size:12.5px;margin-top:3px;text-decoration:none}
+.vd .check.on span,.shots .check.on span{text-decoration:none;color:var(--ink)}
+.shots .checkrow .check span{font-weight:600}
 .album .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .album figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .album figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--line)}
@@ -304,6 +308,8 @@ const UI = {
   albumClear:{he:'מחיקת כל התמונות',en:'Delete all photos',ru:'Удалить все фото'}, albumClearQ:{he:'למחוק את כל התמונות מהאלבום?',en:'Delete all photos from the album?',ru:'Удалить все фото из альбома?'},
   albumErr:{he:'לא הצלחתי ליצור את האלבום. נסו שוב כשיש חיבור לאינטרנט.',en:'Couldn’t create the album. Try again with an internet connection.',ru:'Не удалось создать альбом. Попробуйте снова при подключении к интернету.'},
   albumSub:{he:'ירושלים · חנוכה וחג המולד · 8 בדצמבר 2026',en:'Jerusalem · Hanukkah & Christmas · 8 December 2026',ru:'Иерусалим · Ханука и Рождество · 8 декабря 2026'}, toAlbum:{he:'לאלבום שלי 📷',en:'To my album 📷',ru:'К моему альбому 📷'},
+  shotsT:{he:'צילומים לאלבום',en:'Photos for the album',ru:'Фото для альбома'}, selfie:{he:'סלפי שלי כאן 🤳',en:'My selfie here 🤳',ru:'Моё селфи здесь 🤳'}, selfieCap:{he:'סלפי',en:'Selfie',ru:'Селфи'},
+  vdT:{he:'תחנות ויה דולורוזה כאן',en:'Via Dolorosa stations here',ru:'Остановки Виа Долороза здесь'}, vdN:{he:'תחנה {n}',en:'Station {n}',ru:'Остановка {n}'},
   tabSite:{he:'המקום',en:'The place',ru:'Место'}, tabStory:{he:'הסיפור',en:'The story',ru:'История'}, tabSrc:{he:'מהמקורות',en:'From the sources',ru:'Из источников'},
   askT:{he:'שאלה למחשבה',en:'Something to think about',ru:'Вопрос на подумать'}, linksT:{he:'קישורים ומקורות נוספים',en:'Links & further sources',ru:'Ссылки и источники'}, srcNote:{he:'פסוקי הברית החדשה בעברית: תרגום פרנץ דליטש. התנ״ך: נוסח המסורה. לחצו על המקור כדי לקרוא את כל הפרק.',en:'New Testament: King James Version. Tap a reference to read the whole chapter.',ru:'Новый Завет и Ветхий Завет: Синодальный перевод. Нажмите на ссылку, чтобы прочитать всю главу.'},
   lgRoute:{he:'המסלול',en:'Route',ru:'Маршрут'}, lgOpt:{he:'בונוס (אפשר לדלג)',en:'Bonus (optional)',ru:'Бонус (по желанию)'}, lgWall:{he:'על החומה',en:'On the wall',ru:'По стене'},
@@ -479,6 +485,7 @@ function renderStop(s) {
   if (s.img && s.img.length) h += `<div class="gal">${s.img.map(fig).join('')}</div>`;
   h += `${s.when ? `<div class="when big">${esc(L(s.when))}</div>` : ''}<h1>${esc(L(s.title))}</h1><div class="where">${esc(L(s.place))}${pos ? ' · ' + fmtD(dist([pos.lat, pos.lon], s.ll)) : ''}</div>
   <div class="meta">${badges(s)}</div>`;
+  const ck2 = (key, html, capture) => { const on = !!S.checks[key], ph = S.photos[key]; return `<div class="checkrow"><label class="check ${on ? 'on' : ''}"><input type="checkbox" data-ck="${key}" ${on ? 'checked' : ''}><span>${html}</span></label><button class="cam ${ph ? 'has' : ''}" data-cam="${key}" ${capture ? `data-capture="${capture}"` : ''} aria-label="${u('photoAdd')}">${ph ? `<img data-thumb="${key}" alt="">` : CAM}</button></div>`; };
   const TABS = [['site', u('tabSite')], ['story', u('tabStory')], ['src', u('tabSrc')]];
   const tab = TABS.some(t => t[0] === S.stopTab) ? S.stopTab : 'site';
   h += `<div class="stabs" role="tablist">${TABS.map(([k, t]) => `<button role="tab" data-stab="${k}" aria-selected="${tab === k}">${t}</button>`).join('')}</div>`;
@@ -487,6 +494,8 @@ function renderStop(s) {
   if (tab === 'site') {
     if (s.hours) h += `<div class="hours"><b>●</b> ${esc(L(s.hours))}</div>`;
     h += `<div class="story">${(L(s.site) || []).map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+    h += `<section class="card shots"><h3>${u('shotsT')}</h3>${s.group ? ck2('group:' + s.id, '👨‍👩‍👧‍👦 ' + esc(L(s.group))) : ''}${ck2('self:' + s.id, esc(u('selfie')), 'user')}</section>`;
+    if (s.stations && s.stations.length) h += `<section class="card vd"><h3>${u('vdT')}</h3>${s.stations.map(t => ck2('vd:' + t.n, `<b class="rn">${ROMAN[t.n]}</b> <b>${esc(L(t.name))}</b><small>${esc(L(t.where))}</small>`)).join('')}</section>`;
     if (s.panorama) h += `<section class="card pano"><h3>${u('panoT')}</h3>${D.panorama.map((p, pi) => ck('pano:' + pi, L(p))).join('')}</section>`;
     if (s.look && s.look.length) h += `<section class="card look"><h3>${u('look')}</h3>${s.look.map((l, li) => ck(s.id + ':' + li, L(l))).join('')}</section>`;
   } else if (tab === 'story') {
@@ -556,6 +565,7 @@ function renderQuiz() {
 
 
 // ---------- photo album (photos stay on the device, in IndexedDB) ----------
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV'];
 const CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M8.5 6l1.4-2.2h4.2L15.5 6"/><circle cx="12" cy="13" r="3.6"/></svg>';
 const PDB = (() => {
   let dbp = null;
@@ -589,9 +599,13 @@ camIn.onchange = async () => {
     const y = app.scrollTop; if (camAfter) camAfter(); app.scrollTop = y;
   } catch (e) { toast('⚠ ' + e.message); }
 };
-function pickPhoto(key, after) { camKey = key; camAfter = after; camIn.click(); }
+function pickPhoto(key, after, capture) { camKey = key; camAfter = after; if (capture) camIn.setAttribute('capture', capture); else camIn.removeAttribute('capture'); camIn.click(); }
 function captionOf(key) {
   if (key.startsWith('pano:')) { const p = D.panorama[+key.slice(5)]; return { cap: p ? L(p) : '', stop: byId.hospice }; }
+  if (key.startsWith('self:')) { const st = byId[key.slice(5)]; return { cap: u('selfieCap') + (st ? ' · ' + L(st.place) : ''), stop: st }; }
+  if (key.startsWith('group:')) { const st = byId[key.slice(6)]; return { cap: st && st.group ? L(st.group) : '', stop: st }; }
+  if (key.startsWith('vd:')) { const n = +key.slice(3); const st = D.stops.find(x => (x.stations || []).some(t => t.n === n)); const t = st && st.stations.find(t => t.n === n);
+    return { cap: t ? u('vdN', { n: ROMAN[n] }) + ': ' + L(t.name) : '', stop: st }; }
   const [id, li] = key.split(':'); const s = byId[id]; return { cap: s && s.look && s.look[+li] ? L(s.look[+li]) : '', stop: s };
 }
 async function viewPhoto(key, after) {
@@ -602,18 +616,20 @@ async function viewPhoto(key, after) {
   document.body.appendChild(v);
   v.onclick = async e => { const a = e.target.dataset && e.target.dataset.a; if (!a && e.target !== v) return;
     v.remove();
-    if (a === 'retake') pickPhoto(key, after);
+    if (a === 'retake') pickPhoto(key, after, key.startsWith('self:') ? 'user' : null);
     else if (a === 'del') { await PDB.del(key).catch(() => {}); if (thumbURL.has(key)) { URL.revokeObjectURL(thumbURL.get(key)); thumbURL.delete(key); } delete S.photos[key]; save(); const y = app.scrollTop; after && after(); app.scrollTop = y; }
   };
 }
 function bindCams(after) {
-  app.querySelectorAll('[data-cam]').forEach(b => b.onclick = e => { e.preventDefault(); const k = b.dataset.cam; if (S.photos[k]) viewPhoto(k, after); else pickPhoto(k, after); });
+  app.querySelectorAll('[data-cam]').forEach(b => b.onclick = e => { e.preventDefault(); const k = b.dataset.cam; if (S.photos[k]) viewPhoto(k, after); else pickPhoto(k, after, b.dataset.capture || null); });
   hydrateThumbs();
 }
 function albumItems() {
   const out = [];
   for (const r of ['day', 'eve']) for (const id of D.routes[r]) {
     const s = byId[id];
+    for (const k of ['group:' + id, 'self:' + id]) if (S.photos[k]) out.push(k);
+    (s.stations || []).forEach(t => { const k = 'vd:' + t.n; if (S.photos[k]) out.push(k); });
     if (s.panorama) D.panorama.forEach((_, pi) => { const k = 'pano:' + pi; if (S.photos[k]) out.push(k); });
     (s.look || []).forEach((_, li) => { const k = id + ':' + li; if (S.photos[k]) out.push(k); });
   }
