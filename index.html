@@ -178,6 +178,8 @@ h2.sec{font-size:22px;margin:22px 0 10px;line-height:1.15}
 .viewer .row{display:flex;gap:10px}
 .vd .rn{display:inline-block;min-width:2.2em;padding:1px 6px;margin-inline-end:4px;border-radius:7px;background:var(--blue);color:var(--blueInk);font:700 12px/1.5 Rubik,sans-serif;text-align:center}
 .vd small{display:block;color:var(--mute);font-size:12.5px;margin-top:3px;text-decoration:none}
+.vd small.shoot{color:var(--ink)}
+.vdi{font-size:13px;color:var(--mute);margin:4px 0 6px;line-height:1.45}
 .vd .check.on span,.shots .check.on span{text-decoration:none;color:var(--ink)}
 .shots .checkrow .check span{font-weight:600}
 .album .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
@@ -309,7 +311,9 @@ const UI = {
   albumErr:{he:'לא הצלחתי ליצור את האלבום. נסו שוב כשיש חיבור לאינטרנט.',en:'Couldn’t create the album. Try again with an internet connection.',ru:'Не удалось создать альбом. Попробуйте снова при подключении к интернету.'},
   albumSub:{he:'ירושלים · חנוכה וחג המולד · 8 בדצמבר 2026',en:'Jerusalem · Hanukkah & Christmas · 8 December 2026',ru:'Иерусалим · Ханука и Рождество · 8 декабря 2026'}, toAlbum:{he:'לאלבום שלי 📷',en:'To my album 📷',ru:'К моему альбому 📷'},
   shotsT:{he:'צילומים לאלבום',en:'Photos for the album',ru:'Фото для альбома'}, selfie:{he:'סלפי שלי כאן 🤳',en:'My selfie here 🤳',ru:'Моё селфи здесь 🤳'}, selfieCap:{he:'סלפי',en:'Selfie',ru:'Селфи'},
-  vdT:{he:'תחנות ויה דולורוזה כאן',en:'Via Dolorosa stations here',ru:'Остановки Виа Долороза здесь'}, vdN:{he:'תחנה {n}',en:'Station {n}',ru:'Остановка {n}'},
+  vdT:{he:'ויה דולורוזה: מצאי וצלמי את התחנות',en:'Via Dolorosa: find and photograph the stations',ru:'Виа Долороза: найдите и сфотографируйте остановки'},
+  vdIntro:{he:'ויה דולורוזה ("דרך הייסורים") היא הדרך שבה, לפי המסורת, ישו סחב את הצלב. יש בה 14 תחנות, וכל אחת מסומנת בלוחית עגולה עם ספרה רומית, בתבליט או בקפלה קטנה. אלה התחנות שנמצאות כאן: מצאי כל אחת, צלמי וסמני.',en:'The Via Dolorosa ("Way of Sorrows") is the route along which, by tradition, Jesus carried the cross. It has 14 stations, each marked by a round plaque with a Roman numeral, a relief or a small chapel. These are the stations found here: find each one, photograph it and tick it off.',ru:'Виа Долороза («Скорбный путь») — дорога, по которой, по преданию, Иисус нёс крест. На ней 14 остановок, каждая отмечена круглой табличкой с римской цифрой, рельефом или маленькой капеллой. Вот остановки, которые находятся здесь: найдите каждую, сфотографируйте и отметьте.'},
+  vdWhere:{he:'איפה',en:'Where',ru:'Где'}, vdShoot:{he:'מה לצלם',en:'What to photograph',ru:'Что снять'}, vdN:{he:'תחנה {n}',en:'Station {n}',ru:'Остановка {n}'},
   tabSite:{he:'המקום',en:'The place',ru:'Место'}, tabStory:{he:'הסיפור',en:'The story',ru:'История'}, tabSrc:{he:'מהמקורות',en:'From the sources',ru:'Из источников'},
   askT:{he:'שאלה למחשבה',en:'Something to think about',ru:'Вопрос на подумать'}, linksT:{he:'קישורים ומקורות נוספים',en:'Links & further sources',ru:'Ссылки и источники'}, srcNote:{he:'פסוקי הברית החדשה בעברית: תרגום פרנץ דליטש. התנ״ך: נוסח המסורה. לחצו על המקור כדי לקרוא את כל הפרק.',en:'New Testament: King James Version. Tap a reference to read the whole chapter.',ru:'Новый Завет и Ветхий Завет: Синодальный перевод. Нажмите на ссылку, чтобы прочитать всю главу.'},
   lgRoute:{he:'המסלול',en:'Route',ru:'Маршрут'}, lgOpt:{he:'בונוס (אפשר לדלג)',en:'Bonus (optional)',ru:'Бонус (по желанию)'}, lgWall:{he:'על החומה',en:'On the wall',ru:'По стене'},
@@ -495,7 +499,7 @@ function renderStop(s) {
     if (s.hours) h += `<div class="hours"><b>●</b> ${esc(L(s.hours))}</div>`;
     h += `<div class="story">${(L(s.site) || []).map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
     h += `<section class="card shots"><h3>${u('shotsT')}</h3>${s.group ? ck2('group:' + s.id, '👨‍👩‍👧‍👦 ' + esc(L(s.group))) : ''}${ck2('self:' + s.id, esc(u('selfie')), 'user')}</section>`;
-    if (s.stations && s.stations.length) h += `<section class="card vd"><h3>${u('vdT')}</h3>${s.stations.map(t => ck2('vd:' + t.n, `<b class="rn">${ROMAN[t.n]}</b> <b>${esc(L(t.name))}</b><small>${esc(L(t.where))}</small>`)).join('')}</section>`;
+    if (s.stations && s.stations.length) h += `<section class="card vd"><h3>${u('vdT')}</h3><p class="vdi">${u('vdIntro')}</p>${s.stations.map(t => ck2('vd:' + t.n, `<b class="rn">${ROMAN[t.n]}</b> <b>${esc(L(t.name))}</b><small><b>${u('vdWhere')}:</b> ${esc(L(t.where))}</small>${t.shoot ? `<small class="shoot">📸 <b>${u('vdShoot')}:</b> ${esc(L(t.shoot))}</small>` : ''}`)).join('')}</section>`;
     if (s.panorama) h += `<section class="card pano"><h3>${u('panoT')}</h3>${D.panorama.map((p, pi) => ck('pano:' + pi, L(p))).join('')}</section>`;
     if (s.look && s.look.length) h += `<section class="card look"><h3>${u('look')}</h3>${s.look.map((l, li) => ck(s.id + ':' + li, L(l))).join('')}</section>`;
   } else if (tab === 'story') {
