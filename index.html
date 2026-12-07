@@ -122,7 +122,7 @@ h2.sec{font-size:22px;margin:22px 0 10px;line-height:1.15}
 
 <style>
 /* route list */
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--stone);padding:4px;border-radius:14px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--stone);padding:4px;border-radius:14px}
 .seg button{border:0;background:none;border-radius:11px;padding:9px 8px;text-align:center;min-height:44px;line-height:1.25}
 .seg button b{display:block;font-size:14.5px}
 .seg button span{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
@@ -234,6 +234,22 @@ blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;co
 .qres .qt{font-weight:600;font-size:15.5px}
 .qres .yours b{color:var(--bad)}.qres .right b{color:var(--ok)}
 .qres .ex{color:var(--mute)}
+.stabs{display:flex;gap:4px;margin:14px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;position:sticky;top:52px;z-index:4}
+.stabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 4px;font:600 14.5px/1.1 inherit;font-family:inherit;color:var(--mute)}
+.stabs button[aria-selected=true]{background:var(--blue);color:var(--blueInk)}
+.when{display:inline-block;font-size:11.5px;font-weight:700;color:var(--gold);letter-spacing:.02em;margin-bottom:2px}
+.when.big{font-size:13px;margin-top:10px}
+.inq{margin:12px 0;padding:10px 14px;border-inline-start:4px solid var(--gold);background:var(--goldSoft);border-radius:10px;font-family:'Frank Ruhl Libre',serif;font-size:17px;line-height:1.55}
+.inq p{margin:0}
+sup{font-size:.62em;color:var(--mute);margin-inline-end:2px;font-family:Rubik,sans-serif}
+.cite{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--blue);text-decoration:none;font-family:Rubik,sans-serif}
+.ask{margin:16px 0;padding:12px 14px;border-radius:14px;background:var(--blueSoft);border:1px dashed var(--blue)}
+.ask b{display:block;font-size:13px;color:var(--blue);margin-bottom:4px}.ask p{margin:0}
+.srcnote{font-size:12.5px;color:var(--mute);margin:8px 0 4px}
+.srcp{margin:14px 0 18px}
+.srcp .ctx{margin:0 0 6px;font-weight:600}
+.srcp blockquote{margin:0;padding:12px 14px;border-inline-start:4px solid var(--gold);background:var(--goldSoft);border-radius:10px;font-family:'Frank Ruhl Libre',serif;font-size:17px;line-height:1.6}
+.links ul{margin:6px 0 0;padding-inline-start:18px}.links li{margin:6px 0}.links a{color:var(--blue);text-decoration:none}
 .score{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:64px;font-weight:900;color:var(--gold);line-height:1;margin:10px 0}
 </style>
 
@@ -257,10 +273,11 @@ const UI = {
   title: {he:'אורות בעיר העתיקה',en:'Lights of the Old City',ru:'Огни Старого города'},
   sub: {he:'חנוכה וחג המולד בירושלים',en:'Hanukkah & Christmas in Jerusalem',ru:'Ханука и Рождество в Иерусалиме'},
   tabs: {map:{he:'מפה',en:'Map',ru:'Карта'},route:{he:'מסלול',en:'Route',ru:'Маршрут'},case:{he:'תיק חקירה',en:'Case file',ru:'Расследование'},quiz:{he:'חידון',en:'Quiz',ru:'Викторина'}},
-  day1:{he:'יום 1 · 7.12',en:'Day 1 · 7 Dec',ru:'День 1 · 7.12'}, day1D:{he:'נוטרדאם, שער יפו, מגדל דוד',en:'Notre Dame, Jaffa Gate, Tower of David',ru:'Нотр-Дам, Яффские ворота, Башня Давида'},
-  day2:{he:'יום 2 · 8.12',en:'Day 2 · 8 Dec',ru:'День 2 · 8.12'}, day2D:{he:'החומות, ויה דולורוזה, הר ציון',en:'The walls, Via Dolorosa, Mount Zion',ru:'Стены, Виа Долороза, Сион'},
-  eve:{he:'ערב · 8.12',en:'Evening · 8 Dec',ru:'Вечер · 8.12'}, eveD:{he:'סיור חנוכיות ברובע היהודי',en:'Hanukkiot in the Jewish Quarter',ru:'Ханукии в Еврейском квартале'},
-  endDay1:{he:'סוף יום 1 – נתראה מחר!',en:'End of day 1 — see you tomorrow!',ru:'Конец первого дня — до завтра!'}, endDay2:{he:'לסיור החנוכיות בערב',en:'On to the evening hanukkiot walk',ru:'К вечерней прогулке по ханукиям'},
+  day:{he:'8.12 · בוקר',en:'8 Dec · Day',ru:'8.12 · День'}, dayD:{he:'חג המולד והשבוע האחרון של ישו',en:'Christmas and the last week of Jesus',ru:'Рождество и последняя неделя Иисуса'},
+  eve:{he:'8.12 · ערב',en:'8 Dec · Evening',ru:'8.12 · Вечер'}, eveD:{he:'חנוכיות, ושוב חג המולד בשער החדש',en:'Hanukkiot, and Christmas again at the New Gate',ru:'Ханукии и снова Рождество у Новых ворот'},
+  endDay:{he:'להמשך בערב: חנוכה וחג המולד',en:'On to the evening: Hanukkah & Christmas',ru:'Дальше вечером: Ханука и Рождество'},
+  tabSite:{he:'המקום',en:'The place',ru:'Место'}, tabStory:{he:'הסיפור',en:'The story',ru:'История'}, tabSrc:{he:'מהמקורות',en:'From the sources',ru:'Из источников'},
+  askT:{he:'שאלה למחשבה',en:'Something to think about',ru:'Вопрос на подумать'}, linksT:{he:'קישורים ומקורות נוספים',en:'Links & further sources',ru:'Ссылки и источники'}, srcNote:{he:'פסוקי הברית החדשה בעברית: תרגום פרנץ דליטש. התנ״ך: נוסח המסורה. לחצו על המקור כדי לקרוא את כל הפרק.',en:'New Testament: King James Version. Tap a reference to read the whole chapter.',ru:'Новый Завет и Ветхий Завет: Синодальный перевод. Нажмите на ссылку, чтобы прочитать всю главу.'},
   lgRoute:{he:'המסלול',en:'Route',ru:'Маршрут'}, lgOpt:{he:'בונוס (אפשר לדלג)',en:'Bonus (optional)',ru:'Бонус (по желанию)'}, lgWall:{he:'על החומה',en:'On the wall',ru:'По стене'},
   fs:{he:'גודל טקסט',en:'Text size',ru:'Размер текста'}, fs0:{he:'רגיל',en:'normal',ru:'обычный'}, fs1:{he:'גדול',en:'large',ru:'крупный'}, fs2:{he:'ענק',en:'huge',ru:'очень крупный'},
   stops:{he:'תחנות',en:'stops',ru:'остановок'}, atStops:{he:'בתחנות',en:'at the stops',ru:'на остановках'}, withBonus:{he:'עם הבונוסים',en:'with bonuses',ru:'с бонусами'}, walking:{he:'לא כולל הליכה',en:'walking not included',ru:'без учёта ходьбы'},
@@ -301,11 +318,11 @@ const UI = {
 const NUM_PLURAL_RU = (n, one, few, many) => { const a = n % 10, b = n % 100; if (a === 1 && b !== 11) return one; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few; return many; };
 
 // ---------- state ----------
-const KEY = 'oldcitylights.v2';
-let S = { lang: 'he', route: '', routeOn: '', tab: 'map', stop: null, visited: [], checks: {}, game: {}, quiz: { i: 0, picks: [], done: false }, test: false, fs: 0 };
+const KEY = 'oldcitylights.v3';
+let S = { lang: 'he', route: '', routeOn: '', tab: 'map', stopTab: 'site', stop: null, visited: [], checks: {}, game: {}, quiz: { i: 0, picks: [], done: false }, test: false, fs: 0 };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(S, s); else { const o = JSON.parse(localStorage.getItem('oldcitylights.v1') || 'null'); if (o && o.lang) S.lang = o.lang; } } catch (e) {}
 const ymd = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
-function routeByDate() { const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate()), d2 = new Date(2026, 11, 8); if (t < d2) return 'day1'; if (+t === +d2) return n.getHours() >= 16 ? 'eve' : 'day2'; return 'day2'; }
+function routeByDate() { const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate()), d2 = new Date(2026, 11, 8); if (+t === +d2 && n.getHours() >= 16) return 'eve'; return 'day'; }
 if (!window.TOUR.routes[S.route] || S.routeOn !== ymd(new Date())) { S.route = routeByDate(); S.routeOn = ''; }
 if (!S.quiz || !Array.isArray(S.quiz.picks)) S.quiz = { i: 0, picks: [], done: false };
 const FS = [1, 1.15, 1.3];
@@ -390,13 +407,13 @@ function renderRoute() {
   const hrs = m => (m / 60).toFixed(1).replace('.0', '') + (S.lang === 'he' ? ' שעות' : S.lang === 'ru' ? ' ч' : ' h');
   app.innerHTML = `<div class="wrap">
     <div class="seg" role="group">
-      ${['day1', 'day2', 'eve'].map(k => `<button data-route="${k}" aria-pressed="${S.route === k}"><b>${u(k)}</b><span>${u(k + 'D')}</span></button>`).join('')}
+      ${['day', 'eve'].map(k => `<button data-route="${k}" aria-pressed="${S.route === k}"><b>${u(k)}</b><span>${u(k + 'D')}</span></button>`).join('')}
     </div>
     <p class="sum">${r.length} ${u('stops')} · ~${hrs(core)} ${u('atStops')} · ~${hrs(all)} ${u('withBonus')} (${u('walking')})</p>
     <ol class="stoplist">${r.map((s, i) => {
       const d = pos ? ' · ' + fmtD(dist([pos.lat, pos.lon], s.ll)) : '';
       return `<li><button data-open="${s.id}"><span class="num ${kindOf(s) === 'bonus' ? 'bonus' : kindOf(s) === 'food' ? 'food' : ''} ${S.visited.includes(s.id) ? 'done' : ''}">${i + 1}</span>
-      <span class="body"><b>${esc(L(s.title))}</b><span class="pl">${esc(L(s.place))}${d}</span><span class="meta">${badges(s)}</span></span></button></li>`; }).join('')}</ol>
+      <span class="body">${s.when ? `<span class="when">${esc(L(s.when))}</span>` : ''}<b>${esc(L(s.title))}</b><span class="pl">${esc(L(s.place))}${d}</span><span class="meta">${badges(s)}</span></span></button></li>`; }).join('')}</ol>
     <div class="card tips"><h2 class="sec" style="margin-top:6px">${u('tipsT')}</h2><ul>${D.tips.map(t => `<li>${esc(L(t))}</li>`).join('')}</ul></div>
     <div class="tools">
       <button class="btn primary" id="offBtn">${u('offline')}</button>
@@ -430,31 +447,37 @@ function renderStop(s) {
   let h = `<div class="stopbar"><button class="btn" id="bk">${S.lang === 'he' ? '→' : '←'} ${u('back')}</button><span class="ch">${i >= 0 ? u('chapter', { n: i + 1, N }) : ''}</span><button class="btn" id="mp">${u('onMap')}</button></div>
   <article class="wrap stop">`;
   if (s.img && s.img.length) h += `<div class="gal">${s.img.map(fig).join('')}</div>`;
-  h += `<h1>${esc(L(s.title))}</h1><div class="where">${esc(L(s.place))}${pos ? ' · ' + fmtD(dist([pos.lat, pos.lon], s.ll)) : ''}</div>
+  h += `${s.when ? `<div class="when big">${esc(L(s.when))}</div>` : ''}<h1>${esc(L(s.title))}</h1><div class="where">${esc(L(s.place))}${pos ? ' · ' + fmtD(dist([pos.lat, pos.lon], s.ll)) : ''}</div>
   <div class="meta">${badges(s)}</div>`;
-  if (s.hours) h += `<div class="hours"><b>●</b> ${esc(L(s.hours))}</div>`;
-  h += `<div class="story">${L(s.story).map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
-  if (s.game) {
-    h += `<section class="game"><h3>${u('gameT')}</h3>${s.game.map((g, gi) => {
-      const key = s.id + ':' + gi, pick = S.game[key];
-      let a = '';
-      if (pick) a = `<div class="ans"><span class="${pick === g.a ? 'ok' : 'bad'}">${pick === g.a ? u('right') : u('wrong')}</span> ${esc(L(g.ex))}</div>`;
-      return `<div class="card q"><p>${esc(L(g.q))}</p><div class="opts"><button class="btn" data-g="${key}" data-v="gospel" ${pick ? 'disabled' : ''}>${u('gospel')}</button><button class="btn" data-g="${key}" data-v="legend" ${pick ? 'disabled' : ''}>${u('legend')}</button></div>${a}</div>`; }).join('')}</section>`;
+  const TABS = [['site', u('tabSite')], ['story', u('tabStory')], ['src', u('tabSrc')]];
+  const tab = TABS.some(t => t[0] === S.stopTab) ? S.stopTab : 'site';
+  h += `<div class="stabs" role="tablist">${TABS.map(([k, t]) => `<button role="tab" data-stab="${k}" aria-selected="${tab === k}">${t}</button>`).join('')}</div>`;
+  const vtxt = vs => vs.map(([n, t]) => `<sup>${n}</sup>${esc(t)}`).join(' ');
+  const qdir = S.lang === 'he' ? 'rtl' : 'ltr';
+  if (tab === 'site') {
+    if (s.hours) h += `<div class="hours"><b>●</b> ${esc(L(s.hours))}</div>`;
+    h += `<div class="story">${(L(s.site) || []).map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+    if (s.panorama) h += `<section class="card pano"><h3>${u('panoT')}</h3>${D.panorama.map((p, pi) => ck('pano:' + pi, L(p))).join('')}</section>`;
+    if (s.look && s.look.length) h += `<section class="card look"><h3>${u('look')}</h3>${s.look.map((l, li) => ck(s.id + ':' + li, L(l))).join('')}</section>`;
+  } else if (tab === 'story') {
+    h += `<div class="story">${L(s.story).map(p => typeof p === 'string' ? `<p>${esc(p)}</p>` : `<blockquote class="inq" dir="${qdir}"><p>${vtxt(p.q)}</p><a class="cite" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.cite)} ↗</a></blockquote>`).join('')}</div>`;
+    if (s.ask) h += `<aside class="ask"><b>${u('askT')}</b><p>${esc(L(s.ask))}</p></aside>`;
+    if (s.spark) h += `<aside class="spark ${s.spark.t}">${sparkIcon(s.spark.t)}<div><b>${u(s.spark.t)}</b><p>${esc(L(s.spark.text))}</p></div></aside>`;
+  } else {
+    h += `<p class="srcnote">${u('srcNote')}</p>`;
+    h += (s.src || []).map(x => `<section class="srcp"><p class="ctx">${esc(L(x.ctx))}</p><blockquote dir="${qdir}">${x.v ? vtxt(L(x.v)) : esc(L(x.text))}</blockquote><a class="cite" href="${esc(typeof x.url === 'string' ? x.url : L(x.url))}" target="_blank" rel="noopener">${esc(L(x.cite))} ↗</a></section>`).join('');
+    if (s.links && s.links.length) h += `<section class="card links"><h3>${u('linksT')}</h3><ul>${s.links.map(l => `<li><a href="${esc(typeof l.u === 'string' ? l.u : L(l.u))}" target="_blank" rel="noopener">${esc(L(l.t))} ↗</a></li>`).join('')}</ul></section>`;
   }
-  if (s.panorama) h += `<section class="card pano"><h3>${u('panoT')}</h3>${D.panorama.map((p, pi) => ck('pano:' + pi, L(p))).join('')}</section>`;
-  if (s.look && s.look.length) h += `<section class="card look"><h3>${u('look')}</h3>${s.look.map((l, li) => ck(s.id + ':' + li, L(l))).join('')}</section>`;
-  if (s.quotes && s.quotes.length) h += `<section class="quotes"><h3>${u('quotes')}</h3>${s.quotes.map(q => `<blockquote lang="${/[֐-׿]/.test(L(q.text)) ? 'he' : /Stille/.test(L(q.text)) ? 'de' : S.lang}" dir="${/[֐-׿]/.test(L(q.text)) ? 'rtl' : 'ltr'}"><p>${esc(L(q.text))}</p><cite dir="${S.lang === 'he' ? 'rtl' : 'ltr'}">${esc(L(q.src))}</cite></blockquote>`).join('')}</section>`;
-  if (s.spark) h += `<aside class="spark ${s.spark.t}">${sparkIcon(s.spark.t)}<div><b>${u(s.spark.t)}</b><p>${esc(L(s.spark.text))}</p></div></aside>`;
   h += `<div class="nav2">${prev ? `<button class="btn" data-open="${prev.id}"><small>${u('prev')}</small><span>${esc(L(prev.title))}</span></button>` : '<span></span>'}
     ${next ? `<button class="btn primary next" data-open="${next.id}"><small style="color:inherit;opacity:.8">${u('next')}</small><span>${esc(L(next.title))}</span></button>`
-      : S.route === 'day1' ? `<button class="btn gold next" data-nextroute="day2"><span>${u('endDay1')}</span></button>`
-      : S.route === 'day2' ? `<button class="btn gold next" data-nextroute="eve"><span>${u('endDay2')}</span></button>`
+      : S.route === 'day' ? `<button class="btn gold next" data-nextroute="eve"><span>${u('endDay')}</span></button>`
       : `<button class="btn gold next" data-tabgo="quiz"><span>${u('end')}</span></button>`}</div></article>`;
   app.innerHTML = h;
   document.getElementById('bk').onclick = () => go({ stop: null, tab: 'route' });
   document.getElementById('mp').onclick = () => { sel = s.id; focusOn = s.ll; go({ stop: null, tab: 'map' }); };
   app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openStop(b.dataset.open));
   app.querySelectorAll('[data-tabgo]').forEach(b => b.onclick = () => go({ stop: null, tab: b.dataset.tabgo }));
+  app.querySelectorAll('[data-stab]').forEach(b => b.onclick = () => { S.stopTab = b.dataset.stab; save(); renderStop(s); app.scrollTop = 0; });
   app.querySelectorAll('[data-nextroute]').forEach(b => b.onclick = () => { vb = null; sel = null; go({ stop: null, tab: 'route', route: b.dataset.nextroute, routeOn: ymd(new Date()) }); });
   app.querySelectorAll('[data-ck]').forEach(c => c.onchange = () => { S.checks[c.dataset.ck] = c.checked; save(); c.closest('.check').classList.toggle('on', c.checked); });
   app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.game[b.dataset.g] = b.dataset.v; save(); const y = app.scrollTop; renderStop(s); app.scrollTop = y; });
