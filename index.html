@@ -128,6 +128,7 @@ h2.sec{font-size:22px;margin:22px 0 10px;line-height:1.15}
 .seg button b{display:block;font-size:14.5px}
 .seg button span{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:var(--shadow)}
+.seg.three{grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 12px}
 .sum{margin:12px 2px 6px;font-size:14px;color:var(--mute)}
 .stoplist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .stoplist li button{width:100%;text-align:start;display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
@@ -352,7 +353,9 @@ const UI = {
   qReview:{he:'התשובות',en:'The answers',ru:'Ответы'}, qYour:{he:'ענית',en:'You answered',ru:'Ваш ответ'}, qCorrect:{he:'התשובה הנכונה',en:'Correct answer',ru:'Правильный ответ'}, qNone:{he:'לא ענית על השאלה הזאת',en:'You didn’t answer this one',ru:'Вы не ответили на этот вопрос'},
   qHint:{he:'אפשר לדלג ולחזור. התשובות ייחשפו בסוף.',en:'You can skip and come back. Answers are revealed at the end.',ru:'Можно пропускать и возвращаться. Ответы откроются в конце.'},
   qScore:{he:'תשובות נכונות מתוך {N}',en:'correct out of {N}',ru:'верных из {N}'}, qAgain:{he:'עוד פעם',en:'Play again',ru:'Ещё раз'}, quizT:{he:'החידון הגדול',en:'The Big Quiz',ru:'Большая викторина'},
-  quizIntro:{he:'{N} שאלות ושאלת בונוס על כל מה שראינו ביומיים. מי יודע הכי הרבה?',en:'{N} questions and a bonus question about everything we saw over the two days. Who knows the most?',ru:'{N} вопросов и бонусный вопрос обо всём, что мы видели за два дня. Кто знает больше всех?'},
+  quizIntro:{he:'{N} שאלות ושאלת בונוס על מה שראינו. מי יודע הכי הרבה?',en:'{N} questions and a bonus question about what we saw. Who knows the most?',ru:'{N} {W} и бонусный вопрос о том, что мы видели. Кто знает больше всех?'},
+  qp_day:{he:'סיור הבוקר',en:'Morning tour',ru:'Утренняя часть'}, qp_eve:{he:'סיור הערב',en:'Evening tour',ru:'Вечерняя часть'}, qp_all:{he:'הכול ביחד',en:'Both together',ru:'Всё вместе'},
+  qpN:{he:'{n} שאלות + בונוס',en:'{n} questions + bonus',ru:'{n} {W} + бонус'}, endDayQuiz:{he:'או: ישר לחידון של הבוקר',en:'Or: straight to the morning quiz',ru:'Или: сразу к викторине утра'},
   qBonus:{he:'שאלת בונוס',en:'Bonus question',ru:'Бонусный вопрос'}, qBonusOk:{he:'⭐ ועוד בונוס!',en:'⭐ Plus the bonus!',ru:'⭐ И ещё бонус!'},
   hanDay:{he:'חנוכה, יום {n}',en:'Hanukkah, day {n}',ru:'Ханука, день {n}'}, hanEve:{he:'הערב נר ראשון של חנוכה',en:'Tonight: the first Hanukkah candle',ru:'Сегодня вечером — первая свеча Хануки'},
   candles:{he:'הערב: {c} נרות',en:'tonight {c} candles',ru:'вечером {c}'}, lastDay:{he:'יום אחרון – זאת חנוכה',en:'last day — Zot Hanukkah',ru:'последний день'},
@@ -362,7 +365,7 @@ const NUM_PLURAL_RU = (n, one, few, many) => { const a = n % 10, b = n % 100; if
 
 // ---------- state ----------
 const KEY = 'oldcitylights.v3';
-let S = { lang: 'he', route: '', routeOn: '', tab: 'map', stopTab: 'site', stop: null, visited: [], checks: {}, game: {}, quiz: { i: 0, picks: [], done: false }, test: false, fs: 0 };
+let S = { lang: 'he', route: '', routeOn: '', tab: 'map', stopTab: 'site', stop: null, visited: [], checks: {}, game: {}, quiz: { i: 0, picks: [], done: false }, quizPart: 'day', test: false, fs: 0 };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(S, s); else { const o = JSON.parse(localStorage.getItem('oldcitylights.v1') || 'null'); if (o && o.lang) S.lang = o.lang; } } catch (e) {}
 const ymd = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 function routeByDate() { const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate()), d2 = new Date(2026, 11, 8); if (+t === +d2 && n.getHours() >= 16) return 'eve'; return 'day'; }
@@ -519,12 +522,13 @@ function renderStop(s) {
   h += `<div class="nav2">${prev ? `<button class="btn" data-open="${prev.id}"><small>${u('prev')}</small><span>${esc(L(prev.title))}</span></button>` : '<span></span>'}
     ${next ? `<button class="btn primary next" data-open="${next.id}"><small style="color:inherit;opacity:.8">${u('next')}</small><span>${esc(L(next.title))}</span></button>`
       : S.route === 'day' ? `<button class="btn gold next" data-nextroute="eve"><span>${u('endDay')}</span></button>`
-      : `<button class="btn gold next" data-tabgo="quiz"><span>${u('end')}</span></button>`}</div></article>`;
+      : `<button class="btn gold next" data-tabgo="quiz"><span>${u('end')}</span></button>`}</div>${!next && S.route === 'day' ? `<button class="btn" data-quizpart="day" style="width:100%;margin-top:8px">${u('endDayQuiz')}</button>` : ''}</article>`;
   app.innerHTML = h;
   document.getElementById('bk').onclick = () => go({ stop: null, tab: 'route' });
   document.getElementById('mp').onclick = () => { sel = s.id; focusOn = s.ll; go({ stop: null, tab: 'map' }); };
   app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openStop(b.dataset.open));
   app.querySelectorAll('[data-tabgo]').forEach(b => b.onclick = () => go({ stop: null, tab: b.dataset.tabgo }));
+  app.querySelectorAll('[data-quizpart]').forEach(b => b.onclick = () => go({ stop: null, tab: 'quiz', quizPart: b.dataset.quizpart, quiz: { ...S.quiz, i: 0, done: false, confirm: false } }));
   bindCams(() => renderStop(s));
   app.querySelectorAll('[data-stab]').forEach(b => b.onclick = () => { S.stopTab = b.dataset.stab; save(); renderStop(s); app.scrollTop = 0; });
   app.querySelectorAll('[data-nextroute]').forEach(b => b.onclick = () => { vb = null; sel = null; go({ stop: null, tab: 'route', route: b.dataset.nextroute, routeOn: ymd(new Date()) }); });
@@ -534,16 +538,19 @@ function renderStop(s) {
 
 // ---- quiz: answer in any order, answers revealed at the end
 function renderQuiz() {
-  const Qs = D.quiz, NA = Qs.length, q = S.quiz, isB = k => !!(Qs[k] && Qs[k].bonus);
+  const PARTS = ['day', 'eve', 'all'], part = PARTS.includes(S.quizPart) ? S.quizPart : 'day';
+  const inPart = (Q, pt) => pt === 'all' || !Q.part || Q.part === pt || Q.part === 'all';
+  const ruW = n => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'вопрос' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'вопроса' : 'вопросов'; };
+  const Qs = D.quiz.map((Q, g) => ({ ...Q, g })).filter(Q => inPart(Q, part)), NA = Qs.length, q = S.quiz, isB = k => !!(Qs[k] && Qs[k].bonus);
   const N = Qs.filter(Q => !Q.bonus).length, num = k => isB(k) ? '★' : k + 1;
-  const has = k => q.picks[k] != null;
+  const has = k => q.picks[Qs[k].g] != null;
   const nAns = Qs.filter((Q, k) => !Q.bonus && has(k)).length, nAll = Qs.filter((_, k) => has(k)).length;
   if (q.done) {
-    const sc = Qs.filter((Q, k) => !Q.bonus && q.picks[k] === Q.a).length;
-    const bOk = Qs.some((Q, k) => Q.bonus && q.picks[k] === Q.a);
-    app.innerHTML = `<div class="wrap quiz"><h1>${u('quizT')}</h1><div class="score">${sc}/${N}</div><p>${u('qScore', { N })}</p>${bOk ? `<p class="bonusok">${u('qBonusOk')}</p>` : ''}
+    const sc = Qs.filter(Q => !Q.bonus && q.picks[Q.g] === Q.a).length;
+    const bOk = Qs.some(Q => Q.bonus && q.picks[Q.g] === Q.a);
+    app.innerHTML = `<div class="wrap quiz"><h1>${u('quizT')}</h1><p class="muted" style="margin:0">${u('qp_' + part)}</p><div class="score">${sc}/${N}</div><p>${u('qScore', { N })}</p>${bOk ? `<p class="bonusok">${u('qBonusOk')}</p>` : ''}
       <h2 class="sec">${u('qReview')}</h2><ol class="qres">${Qs.map((Q, k) => {
-        const p = q.picks[k], ok = p === Q.a, st = p == null ? 'none' : ok ? 'ok' : 'bad';
+        const p = q.picks[Q.g], ok = p === Q.a, st = p == null ? 'none' : ok ? 'ok' : 'bad';
         return `<li class="card ${st}${isB(k) ? ' bonus' : ''}"><div class="qh"><span class="qn">${num(k)}</span>${isB(k) ? `<span class="qbadge">${u('qBonus')}</span>` : ''}<span class="qm">${p == null ? '–' : ok ? '✓' : '✗'}</span></div>
         <p class="qt">${esc(L(Q.q))}</p>
         ${ok ? '' : p == null ? `<p class="ex"><i>${u('qNone')}</i></p>` : `<p class="yours"><b>${u('qYour')}:</b> ${esc(L(Q.opts[p]))}</p>`}
@@ -553,8 +560,11 @@ function renderQuiz() {
     app.querySelectorAll('[data-tabgo2]').forEach(b => b.onclick = () => go({ tab: b.dataset.tabgo2, stop: null }));
     return;
   }
-  const i = Math.min(Math.max(q.i | 0, 0), NA - 1), Q = Qs[i], pick = q.picks[i];
-  let h = `<div class="wrap quiz"><h1>${u('quizT')}</h1>${nAll === 0 ? `<p class="muted">${u('quizIntro', { N })} ${u('qHint')}</p>` : ''}
+  const i = Math.min(Math.max(q.i | 0, 0), NA - 1), Q = Qs[i], pick = q.picks[Q.g];
+  const nOf = pt => D.quiz.filter(x => !x.bonus && inPart(x, pt)).length;
+  let h = `<div class="wrap quiz"><h1>${u('quizT')}</h1>
+    <div class="seg three" role="group">${PARTS.map(pt => `<button data-qpart="${pt}" aria-pressed="${part === pt}"><b>${u('qp_' + pt)}</b><span>${u('qpN', { n: nOf(pt), W: ruW(nOf(pt)) })}</span></button>`).join('')}</div>
+    ${nAll === 0 ? `<p class="muted">${u('quizIntro', { N, W: ruW(N) })} ${u('qHint')}</p>` : ''}
     <div class="qdots" role="group">${Qs.map((_, k) => `<button data-qi="${k}" class="${has(k) ? 'ans' : ''} ${k === i ? 'cur' : ''} ${isB(k) ? 'bonus' : ''}" aria-label="${isB(k) ? u('qBonus') : u('qOf', { n: k + 1, N })}" ${k === i ? 'aria-current="step"' : ''}>${num(k)}</button>`).join('')}</div>
     <div class="muted" style="font-size:13px">${Q.bonus ? `<span class="qbadge">★ ${u('qBonus')}</span>` : u('qOf', { n: i + 1, N })}</div>
     <div class="qq">${esc(L(Q.q))}</div><div class="qopts">${Q.opts.map((o, oi) => `<button class="btn ${pick === oi ? 'sel' : ''}" data-q="${oi}" aria-pressed="${pick === oi}">${esc(L(o))}</button>`).join('')}</div>
@@ -564,8 +574,9 @@ function renderQuiz() {
       : `<button class="btn gold" id="qFin">${u('qFinish')}</button><span class="muted" style="text-align:center;font-size:13px">${u('qAnswered', { a: nAns, N })}</span>`}</div></div>`;
   app.innerHTML = h;
   const to = k => { S.quiz.i = k; S.quiz.confirm = false; save(); renderQuiz(); app.scrollTop = 0; };
-  app.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const v = +b.dataset.q; S.quiz.picks[i] = S.quiz.picks[i] === v ? null : v; S.quiz.confirm = false; save(); const y = app.scrollTop; renderQuiz(); app.scrollTop = y; });
+  app.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const v = +b.dataset.q; S.quiz.picks[Q.g] = S.quiz.picks[Q.g] === v ? null : v; S.quiz.confirm = false; save(); const y = app.scrollTop; renderQuiz(); app.scrollTop = y; });
   app.querySelectorAll('[data-qi]').forEach(b => b.onclick = () => to(+b.dataset.qi));
+  app.querySelectorAll('[data-qpart]').forEach(b => b.onclick = () => { S.quizPart = b.dataset.qpart; S.quiz.i = 0; S.quiz.confirm = false; save(); renderQuiz(); });
   const g = id => document.getElementById(id);
   if (g('qp')) g('qp').onclick = () => to(i - 1);
   if (g('qn')) g('qn').onclick = () => to(i + 1);
